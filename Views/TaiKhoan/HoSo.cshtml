@@ -1,0 +1,148 @@
+@model TaiKhoan
+
+@{
+    ViewData["Title"] = "Quản lý hồ sơ";
+
+    string vaiTro = Model.VaiTro switch
+    {
+        VaiTro.KhachHang => "Khách hàng",
+        VaiTro.NhanVien => "Nhân viên",
+        VaiTro.QuanTriVien => "Quản trị viên",
+        _ => "Tài khoản"
+    };
+}
+
+<div class="profile-page">
+
+    <aside class="profile-sidebar">
+
+        <img class="avatar-large"
+             src="@(Model.AnhDaiDien ?? "/images/avatar.svg")"
+             alt="Ảnh đại diện" />
+
+        <h2>
+            @Model.HoTen
+        </h2>
+
+        <span class="status-chip">
+            @vaiTro
+        </span>
+
+        <a asp-action="SuaHoSo">
+            Thay đổi thông tin
+        </a>
+
+        <a asp-action="DoiMatKhau">
+            Đổi mật khẩu
+        </a>
+
+        <a asp-controller="ThuCung"
+           asp-action="Index">
+            Thú cưng của tôi
+        </a>
+
+        <a asp-controller="DonHang"
+           asp-action="LichSu">
+            Lịch sử mua hàng
+        </a>
+
+        <a asp-controller="LichHen"
+           asp-action="Index">
+            Lịch chăm sóc
+        </a>
+
+        <a asp-controller="HoaDonDichVu"
+           asp-action="LichSu">
+            Hóa đơn dịch vụ
+        </a>
+
+    </aside>
+
+    <section class="profile-content">
+
+        <div class="section-title">
+
+            <div>
+                <span>
+                    HỒ SƠ CÁ NHÂN
+                </span>
+
+                <h1>
+                    Quản lý hồ sơ
+                </h1>
+            </div>
+
+            <a class="btn primary"
+               asp-action="SuaHoSo">
+                Chỉnh sửa
+            </a>
+
+        </div>
+
+        <div class="info-grid">
+
+            <article>
+                <small>
+                    Họ và tên
+                </small>
+
+                <strong>
+                    @Model.HoTen
+                </strong>
+            </article>
+
+            <article>
+                <small>
+                    Email
+                </small>
+
+                <strong>
+                    @Model.Email
+                </strong>
+            </article>
+
+            <article>
+                <small>
+                    Số điện thoại
+                </small>
+
+                <strong>
+                    @Model.SoDienThoai
+                </strong>
+            </article>
+
+            <article>
+                <small>
+                    Vai trò
+                </small>
+
+                <strong>
+                    @vaiTro
+                </strong>
+            </article>
+
+            <article class="wide">
+                <small>
+                    Địa chỉ
+                </small>
+
+                <strong>
+                    @(Model.DiaChi ?? "Chưa cập nhật")
+                </strong>
+            </article>
+
+            <article>
+                <small>
+                    Ngày tạo
+                </small>
+
+                <strong>
+                    @Model.NgayTao.ToString("dd/MM/yyyy")
+                </strong>
+            </article>
+
+        </div>
+
+    </section>
+
+</div>

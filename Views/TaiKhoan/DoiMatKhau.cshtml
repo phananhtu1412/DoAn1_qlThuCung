@@ -1,0 +1,68 @@
+@model DoiMatKhauViewModel
+
+@{
+    ViewData["Title"] = "Đổi mật khẩu";
+}
+
+<section class="form-card narrow">
+
+    <span class="eyebrow">
+        BẢO MẬT TÀI KHOẢN
+    </span>
+
+    <h1>
+        Đổi mật khẩu
+    </h1>
+
+    <form asp-action="DoiMatKhau"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly"
+             class="validation-summary">
+        </div>
+
+        <div class="field">
+
+            <label asp-for="MatKhauCu"></label>
+
+            <input asp-for="MatKhauCu" />
+
+            <span asp-validation-for="MatKhauCu"></span>
+
+        </div>
+
+        <div class="field">
+
+            <label asp-for="MatKhauMoi"></label>
+
+            <input asp-for="MatKhauMoi" />
+
+            <span asp-validation-for="MatKhauMoi"></span>
+
+        </div>
+
+        <div class="field">
+
+            <label asp-for="XacNhanMatKhauMoi"></label>
+
+            <input asp-for="XacNhanMatKhauMoi" />
+
+            <span asp-validation-for="XacNhanMatKhauMoi"></span>
+
+        </div>
+
+        <button class="btn primary full"
+                type="submit">
+            Đổi mật khẩu
+        </button>
+
+    </form>
+
+</section>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

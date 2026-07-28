@@ -1,0 +1,204 @@
+@model SanPham
+
+@{
+    ViewData["Title"] = Model.TenSanPham;
+
+    var sanPhamLienQuan = ViewBag.SanPhamLienQuan as List<SanPham> ?? new();
+    List<string> hinhAnhs = Model.DanhSachHinhAnh;
+    string anhChinh = hinhAnhs.First();
+    int vaiTro = Context.Session.GetInt32("VaiTro") ?? 0;
+}
+
+<div class="breadcrumb">
+    <a asp-controller="Home"
+       asp-action="Index">
+        Trang chủ
+    </a>
+
+    <span>
+        ›
+    </span>
+
+    <a asp-action="Index">
+        Sản phẩm
+    </a>
+
+    <span>
+        ›
+    </span>
+
+    <span>
+        @Model.TenSanPham
+    </span>
+</div>
+
+<section class="product-detail-page">
+    <div class="product-gallery">
+        <img id="mainProductImage"
+             class="main-product-image"
+             src="@anhChinh"
+             alt="@Model.TenSanPham" />
+
+        <div class="thumb-row">
+            @foreach (string anh in hinhAnhs)
+            {
+                <button class="product-thumb @(anh == anhChinh ? "active" : string.Empty)"
+                        type="button"
+                        data-product-image="@anh">
+
+                    <img src="@anh"
+                         alt="Ảnh mẫu của @Model.TenSanPham" />
+                </button>
+            }
+        </div>
+    </div>
+
+    <div class="product-info">
+        <span class="category-badge">
+            @Model.DanhMuc?.TenDanhMuc
+        </span>
+
+        <h1>
+            @Model.TenSanPham
+        </h1>
+
+        <div class="rating-line">
+            <span class="stars">
+                ★★★★★
+            </span>
+
+            <span>
+                (@ViewBag.DaBan đã bán)
+            </span>
+        </div>
+
+        <div class="price-block">
+            <strong>
+                @Model.Gia.ToString("N0") đ
+            </strong>
+
+            @if (Model.GiaCu.HasValue)
+            {
+                <del>
+                    @Model.GiaCu.Value.ToString("N0") đ
+                </del>
+            }
+        </div>
+
+        <p>
+            @Model.MoTa
+        </p>
+
+        <div class="stock-line">
+            Tồn kho:
+
+            <strong>
+                @Model.SoLuongTon
+            </strong>
+        </div>
+
+        @if (vaiTro == 0 || vaiTro == VaiTro.KhachHang)
+        {
+            <form asp-controller="GioHang"
+                  asp-action="Them"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="sanPhamId"
+                       value="@Model.SanPhamId" />
+
+                <div class="quantity-picker">
+                    <label>
+                        Số lượng
+                    </label>
+
+                    <input type="number"
+                           name="soLuong"
+                           min="1"
+                           max="@Model.SoLuongTon"
+                           value="1" />
+                </div>
+
+                <div class="button-row">
+                    @if (Model.SoLuongTon > 0)
+                    {
+                        <button class="btn primary large"
+                                type="submit">
+                            Thêm vào giỏ hàng
+                        </button>
+                    }
+                    else
+                    {
+                        <button class="btn secondary large"
+                                type="button"
+                                disabled>
+                            Sản phẩm đã hết hàng
+                        </button>
+                    }
+                </div>
+            </form>
+        }
+        else
+        {
+            <div class="button-row">
+                <a class="btn primary large"
+                   asp-controller="QuanLySanPham"
+                   asp-action="Sua"
+                   asp-route-id="@Model.SanPhamId">
+                    Quản lý sản phẩm
+                </a>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="content-section white">
+    <h2>
+        Mô tả chi tiết
+    </h2>
+
+    <p class="long-text">
+        @(Model.MoTaChiTiet ?? "Thông tin chi tiết đang được cập nhật.")
+    </p>
+</section>
+
+@if (sanPhamLienQuan.Any())
+{
+    <section class="content-section">
+        <div class="section-title">
+            <div>
+                <span>
+                    GỢI Ý
+                </span>
+
+                <h2>
+                    Sản phẩm liên quan
+                </h2>
+            </div>
+        </div>
+
+        <div class="product-grid">
+            @foreach (var item in sanPhamLienQuan)
+            {
+                <article class="product-card">
+                    <a asp-action="ChiTiet"
+                       asp-route-id="@item.SanPhamId">
+
+                        <partial name="_ProductImage"
+                                 model="item.HinhAnh ?? string.Empty" />
+                    </a>
+
+                    <h3>
+                        @item.TenSanPham
+                    </h3>
+
+                    <strong class="price">
+                        @item.Gia.ToString("N0") đ
+                    </strong>
+                </article>
+            }
+        </div>
+    </section>
+}

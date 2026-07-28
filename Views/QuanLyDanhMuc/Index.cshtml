@@ -1,0 +1,70 @@
+@model IEnumerable<DanhMuc>
+
+@{
+    ViewData["Title"] = "Quản lý danh mục";
+}
+
+<partial name="_AdminNav" />
+
+<div class="section-title">
+    <div>
+        <span>QUẢN LÝ</span>
+        <h1>Quản lý danh mục</h1>
+    </div>
+
+    <a class="btn primary" asp-action="Them">
+        + Thêm danh mục
+    </a>
+</div>
+
+<div class="white-panel table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Tên danh mục</th>
+                <th>Mô tả</th>
+                <th>Số sản phẩm</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.TenDanhMuc</td>
+                    <td>@item.MoTa</td>
+                    <td>@item.SanPhams.Count</td>
+                    <td>@(item.HienThi ? "Đang hiển thị" : "Đã xóa")</td>
+                    <td>
+                        <div class="action-horizontal">
+                            <a class="btn small secondary"
+                               asp-action="Sua"
+                               asp-route-id="@item.DanhMucId">
+                                Sửa
+                            </a>
+
+                            @if (item.HienThi)
+                            {
+                                <form asp-action="Xoa"
+                                      method="post"
+                                      onsubmit="return confirm('Bạn có chắc chắn muốn xóa danh mục này không?');">
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@item.DanhMucId" />
+
+                                    <button class="btn small danger"
+                                            type="submit">
+                                        Xóa
+                                    </button>
+                                </form>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

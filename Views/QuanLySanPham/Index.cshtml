@@ -1,0 +1,130 @@
+@model IEnumerable<SanPham>
+
+@{
+    ViewData["Title"] = "Quản lý sản phẩm";
+}
+
+<partial name="_AdminNav" />
+
+<div class="section-title">
+
+    <div>
+        <span>QUẢN LÝ</span>
+        <h1>Quản lý sản phẩm</h1>
+    </div>
+
+    <a class="btn primary" asp-action="Them">
+        + Thêm sản phẩm
+    </a>
+
+</div>
+
+<form class="inline-filter" method="get">
+
+    <input name="tuKhoa"
+           value="@ViewBag.TuKhoa"
+           placeholder="Tìm mã hoặc tên sản phẩm" />
+
+    <button class="btn primary" type="submit">
+        Tìm
+    </button>
+
+</form>
+
+<div class="white-panel table-wrap">
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Ảnh</th>
+                <th>Mã</th>
+                <th>Tên</th>
+                <th>Danh mục</th>
+                <th>Giá</th>
+                <th>Tồn</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>
+                        <img class="table-image"
+                             src="@(item.HinhAnh ?? "/images/product-default.svg")"
+                             alt="Ảnh" />
+                    </td>
+
+                    <td>
+                        @item.MaSanPham
+                    </td>
+
+                    <td>
+                        @item.TenSanPham
+                    </td>
+
+                    <td>
+                        @item.DanhMuc?.TenDanhMuc
+                    </td>
+
+                    <td>
+                        @item.Gia.ToString("N0") đ
+                    </td>
+
+                    <td>
+                        @item.SoLuongTon
+                    </td>
+
+                    <td>
+                        <span class="status-label">
+                            @(item.DangKinhDoanh ? "Đang bán" : "Đã xóa")
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <div class="action-horizontal">
+
+                            <a class="btn small secondary"
+                               asp-action="Sua"
+                               asp-route-id="@item.SanPhamId">
+                                Sửa
+                            </a>
+
+                            @if (item.DangKinhDoanh)
+                            {
+                                <form asp-action="Xoa"
+                                      method="post"
+                                      onsubmit="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này không?');">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@item.SanPhamId" />
+
+                                    <button class="btn small danger"
+                                            type="submit">
+                                        Xóa
+                                    </button>
+
+                                </form>
+                            }
+
+                        </div>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

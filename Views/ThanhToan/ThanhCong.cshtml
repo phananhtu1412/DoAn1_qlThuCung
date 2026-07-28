@@ -1,0 +1,90 @@
+@model DonHang
+
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+}
+
+<section class="success-page white-panel">
+    <span class="success-icon">
+        ✓
+    </span>
+
+    <h1>
+        Đặt hàng thành công
+    </h1>
+
+    <p>
+        Mã đơn hàng của bạn là
+        <strong>
+            @Model.MaDonHang
+        </strong>
+    </p>
+
+    <div class="info-grid compact-info">
+        <article>
+            <small>
+                Tổng tiền
+            </small>
+
+            <strong>
+                @Model.TongTien.ToString("N0") đ
+            </strong>
+        </article>
+
+        <article>
+            <small>
+                Phương thức thanh toán
+            </small>
+
+            <strong>
+                @Model.PhuongThucThanhToan
+            </strong>
+        </article>
+    </div>
+
+    @if (Model.PhuongThucThanhToan == PhuongThucThanhToan.ChuyenKhoan)
+    {
+        <div class="bank-transfer-box centered">
+            <h2>
+                Quét QR để thanh toán
+            </h2>
+
+            <img class="payment-qr"
+                 src="@ViewBag.QrUrl"
+                 alt="Mã QR thanh toán đơn @Model.MaDonHang" />
+
+            <p>
+                Khi quét, ứng dụng ngân hàng sẽ tự điền:
+            </p>
+
+            <p>
+                Số tiền:
+                <strong>
+                    @Model.TongTien.ToString("N0") đ
+                </strong>
+            </p>
+
+            <p>
+                Nội dung:
+                <strong>
+                    @Model.MaDonHang
+                </strong>
+            </p>
+        </div>
+    }
+
+    <div class="button-row center-buttons">
+        <a class="btn primary"
+           asp-controller="DonHang"
+           asp-action="ChiTiet"
+           asp-route-id="@Model.DonHangId">
+            Xem chi tiết đơn hàng
+        </a>
+
+        <a class="btn secondary"
+           asp-controller="SanPham"
+           asp-action="Index">
+            Tiếp tục mua sắm
+        </a>
+    </div>
+</section>

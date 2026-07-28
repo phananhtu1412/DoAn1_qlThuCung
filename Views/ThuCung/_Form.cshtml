@@ -1,0 +1,124 @@
+@model ThuCungFormViewModel
+
+<div asp-validation-summary="ModelOnly"
+     class="validation-summary">
+</div>
+
+<input asp-for="ThuCungId"
+       type="hidden" />
+
+<div class="form-grid">
+
+    <div class="field">
+
+        <label asp-for="TenThuCung"></label>
+
+        <input asp-for="TenThuCung" />
+
+        <span asp-validation-for="TenThuCung"></span>
+
+    </div>
+
+    <div class="field">
+
+        <label asp-for="Loai"></label>
+
+        <select asp-for="Loai">
+            <option value="">-- Chọn loài --</option>
+            <option>Chó</option>
+            <option>Mèo</option>
+            <option>Thỏ</option>
+            <option>Khác</option>
+        </select>
+
+        <span asp-validation-for="Loai"></span>
+
+    </div>
+
+    <div class="field">
+
+        <label asp-for="Giong"></label>
+
+        <input asp-for="Giong" />
+
+    </div>
+
+    <div class="field">
+
+        <label asp-for="GioiTinh"></label>
+
+        <select asp-for="GioiTinh">
+            <option value="">-- Chọn giới tính --</option>
+            <option>Đực</option>
+            <option>Cái</option>
+        </select>
+
+    </div>
+
+    <div class="field">
+
+        <label asp-for="NgaySinh"></label>
+
+        <input asp-for="NgaySinh"
+               type="date" />
+
+    </div>
+
+    <div class="field">
+
+        <label asp-for="CanNang"></label>
+
+        <input asp-for="CanNang"
+               type="number"
+               step="0.1" />
+
+        <span asp-validation-for="CanNang"></span>
+
+    </div>
+
+    <div class="field">
+
+        <label asp-for="MauLong"></label>
+
+        <input asp-for="MauLong" />
+
+    </div>
+</div>
+
+<div class="field">
+
+    <label asp-for="TepAnh"></label>
+
+    <input asp-for="TepAnh"
+           accept=".jpg,.jpeg,.png,.webp" />
+
+    <span asp-validation-for="TepAnh"></span>
+
+    <small>
+        JPG, PNG hoặc WEBP, tối đa 5 MB.
+    </small>
+
+</div>
+
+<div class="field">
+
+    <label asp-for="GhiChu"></label>
+
+    <textarea asp-for="GhiChu"
+              rows="5"></textarea>
+
+</div>
+
+<div class="button-row">
+
+    <button class="btn primary"
+            type="submit">
+        Lưu thông tin
+    </button>
+
+    <a class="btn secondary"
+       asp-action="Index">
+        Hủy
+    </a>
+
+</div>

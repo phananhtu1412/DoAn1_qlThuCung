@@ -1,0 +1,230 @@
+@model IEnumerable<PhieuNhap>
+
+@{
+    ViewData["Title"] = "Nhập vật tư và hàng hóa";
+
+    var sapHet = ViewBag.SanPhamSapHet as List<SanPham> ?? new();
+    var nccThongKe = ViewBag.NhaCungCapThongKe as System.Collections.IEnumerable;
+}
+
+<partial name="_AdminNav" />
+
+<div class="section-title">
+    <div>
+        <span>
+            KHO HÀNG
+        </span>
+
+        <h1>
+            Nhập vật tư và hàng hóa
+        </h1>
+
+        <p>
+            Theo dõi phiếu nhập, tồn kho và nhà cung cấp.
+        </p>
+    </div>
+
+    <div class="button-row">
+        <a class="btn secondary"
+           asp-action="NhaCungCap">
+            Nhà cung cấp
+        </a>
+
+        <a class="btn primary"
+           asp-action="TaoPhieuNhap">
+            + Tạo phiếu nhập
+        </a>
+    </div>
+</div>
+
+<div class="stat-grid">
+    <article>
+        <span>▣</span>
+
+        <small>
+            Phiếu nhập
+        </small>
+
+        <strong>
+            @ViewBag.TongPhieu
+        </strong>
+    </article>
+
+    <article>
+        <span>◫</span>
+
+        <small>
+            Tổng vật tư
+        </small>
+
+        <strong>
+            @ViewBag.TongVatTu
+        </strong>
+    </article>
+
+    <article>
+        <span>⚠</span>
+
+        <small>
+            Sắp hết hàng
+        </small>
+
+        <strong>
+            @ViewBag.SapHet
+        </strong>
+    </article>
+
+    <article>
+        <span>₫</span>
+
+        <small>
+            Giá trị tồn kho
+        </small>
+
+        <strong>
+            @(((decimal)ViewBag.GiaTriTon).ToString("N0")) đ
+        </strong>
+    </article>
+</div>
+
+<form class="inline-filter"
+      method="get">
+
+    <select name="nhaCungCapId"
+            asp-items="ViewBag.NhaCungCaps">
+        <option value="">
+            Tất cả nhà cung cấp
+        </option>
+    </select>
+
+    <input type="date"
+           name="tuNgay" />
+
+    <input type="date"
+           name="denNgay" />
+
+    <input type="text"
+           name="tuKhoa"
+           placeholder="Mã phiếu hoặc nhà cung cấp" />
+
+    <button class="btn primary"
+            type="submit">
+        Lọc phiếu
+    </button>
+</form>
+
+<div class="inventory-layout">
+    <section class="white-panel table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Mã phiếu</th>
+                    <th>Nhà cung cấp</th>
+                    <th>Ngày nhập</th>
+                    <th>Số mặt hàng</th>
+                    <th>Tổng tiền</th>
+                    <th>Nhân viên</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <strong>
+                                @item.MaPhieuNhap
+                            </strong>
+                        </td>
+
+                        <td>
+                            @item.NhaCungCap?.TenNhaCungCap
+                        </td>
+
+                        <td>
+                            @item.NgayNhap.ToString("dd/MM/yyyy HH:mm")
+                        </td>
+
+                        <td>
+                            @item.ChiTietPhieuNhaps.Count
+                        </td>
+
+                        <td>
+                            @item.TongTien.ToString("N0") đ
+                        </td>
+
+                        <td>
+                            @item.NhanVien?.HoTen
+                        </td>
+
+                        <td>
+                            <span class="status-label">
+                                @item.TrangThai
+                            </span>
+                        </td>
+
+                        <td>
+                            <a class="btn small secondary"
+                               asp-action="ChiTiet"
+                               asp-route-id="@item.PhieuNhapId">
+                                Chi tiết
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+
+    <aside class="white-panel">
+        <h2>
+            Cảnh báo tồn kho
+        </h2>
+
+        @if (!sapHet.Any())
+        {
+            <p>
+                Không có sản phẩm nào sắp hết hàng.
+            </p>
+        }
+        else
+        {
+            @foreach (var item in sapHet)
+            {
+                <div class="low-stock-item">
+                    <img src="@(item.HinhAnh ?? "/images/product-default.svg")"
+                         alt="@item.TenSanPham" />
+
+                    <div>
+                        <strong>
+                            @item.TenSanPham
+                        </strong>
+
+                        <small>
+                            Còn @item.SoLuongTon /
+                            tối thiểu @item.TonToiThieu
+                        </small>
+
+                        <span style="--stock:@Math.Min(100, item.TonToiThieu == 0 ? 0 : item.SoLuongTon * 100 / item.TonToiThieu)%">
+                        </span>
+                    </div>
+                </div>
+            }
+        }
+
+        <h2>
+            Nhà cung cấp
+        </h2>
+
+        <p>
+            Xem danh sách và tổng hợp giá trị nhập hàng.
+        </p>
+
+        <a class="btn secondary full"
+           asp-action="NhaCungCap">
+            Quản lý nhà cung cấp
+        </a>
+    </aside>
+</div>

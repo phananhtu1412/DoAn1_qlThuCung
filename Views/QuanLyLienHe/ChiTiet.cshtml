@@ -1,0 +1,58 @@
+@model LienHe
+
+@{
+    ViewData["Title"] = "Chi tiết liên hệ";
+}
+
+<partial name="_AdminNav" />
+
+<div class="section-title">
+    <div>
+        <span>LIÊN HỆ</span>
+        <h1>@Model.TieuDe</h1>
+    </div>
+
+    <a class="btn secondary"
+       asp-action="Index">
+        Quay lại
+    </a>
+</div>
+
+<div class="two-column-page">
+    <section class="white-panel">
+        <h2>Nội dung liên hệ</h2>
+        <p class="long-text">@Model.NoiDung</p>
+    </section>
+
+    <aside class="white-panel">
+        <h2>Thông tin khách hàng</h2>
+        <p><strong>Họ tên:</strong> @Model.HoTen</p>
+        <p><strong>Email:</strong> @Model.Email</p>
+        <p><strong>Số điện thoại:</strong> @Model.SoDienThoai</p>
+        <p><strong>Ngày gửi:</strong> @Model.NgayGui.ToString("dd/MM/yyyy HH:mm")</p>
+
+        <form asp-action="CapNhat"
+              method="post">
+            @Html.AntiForgeryToken()
+
+            <input type="hidden"
+                   name="id"
+                   value="@Model.LienHeId" />
+
+            <div class="field">
+                <label>Trạng thái xử lý</label>
+                <select name="trangThai">
+                    <option selected>@Model.TrangThai</option>
+                    <option>Chưa xử lý</option>
+                    <option>Đang xử lý</option>
+                    <option>Đã phản hồi</option>
+                </select>
+            </div>
+
+            <button class="btn primary full"
+                    type="submit">
+                Lưu trạng thái
+            </button>
+        </form>
+    </aside>
+</div>

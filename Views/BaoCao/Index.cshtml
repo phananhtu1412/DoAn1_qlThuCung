@@ -1,0 +1,223 @@
+@model BaoCaoViewModel
+
+@{
+    ViewData["Title"] = "Báo cáo và thống kê";
+}
+
+<partial name="_AdminNav" />
+
+<div class="section-title">
+    <div>
+        <span>
+            BÁO CÁO
+        </span>
+
+        <h1>
+            Báo cáo và thống kê
+        </h1>
+    </div>
+
+    <form class="date-filter"
+          method="get">
+
+        <input type="date"
+               name="tuNgay"
+               value="@Model.TuNgay.ToString("yyyy-MM-dd")" />
+
+        <input type="date"
+               name="denNgay"
+               value="@Model.DenNgay.ToString("yyyy-MM-dd")" />
+
+        <button class="btn primary"
+                type="submit">
+            Xem báo cáo
+        </button>
+    </form>
+</div>
+
+<div class="stat-grid five">
+    <article>
+        <small>
+            Doanh thu sản phẩm
+        </small>
+
+        <strong>
+            @Model.DoanhThuSanPham.ToString("N0") đ
+        </strong>
+    </article>
+
+    <article>
+        <small>
+            Doanh thu dịch vụ
+        </small>
+
+        <strong>
+            @Model.DoanhThuDichVu.ToString("N0") đ
+        </strong>
+    </article>
+
+    <article>
+        <small>
+            Tổng doanh thu
+        </small>
+
+        <strong>
+            @Model.TongDoanhThu.ToString("N0") đ
+        </strong>
+    </article>
+
+    <article>
+        <small>
+            Đơn hàng
+        </small>
+
+        <strong>
+            @Model.SoDonHang
+        </strong>
+    </article>
+
+    <article>
+        <small>
+            Lịch chăm sóc
+        </small>
+
+        <strong>
+            @Model.SoLichDichVu
+        </strong>
+    </article>
+</div>
+
+<div class="report-grid">
+    <section class="white-panel">
+        <h2>
+            Doanh thu theo danh mục sản phẩm
+        </h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Danh mục</th>
+                    <th>Số lượng bán</th>
+                    <th>Doanh thu</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model.ThongKeDanhMucs)
+                {
+                    <tr>
+                        <td>
+                            @item.Ten
+                        </td>
+
+                        <td>
+                            @item.SoLuong
+                        </td>
+
+                        <td>
+                            @item.DoanhThu.ToString("N0") đ
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+
+    <section class="white-panel">
+        <h2>
+            Sản phẩm bán chạy
+        </h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th>Số lượng</th>
+                    <th>Doanh thu</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model.TopSanPhams)
+                {
+                    <tr>
+                        <td>
+                            @item.Ten
+                        </td>
+
+                        <td>
+                            @item.SoLuong
+                        </td>
+
+                        <td>
+                            @item.DoanhThu.ToString("N0") đ
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+
+    <section class="white-panel">
+        <h2>
+            Dịch vụ được sử dụng nhiều
+        </h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Dịch vụ</th>
+                    <th>Số lượt</th>
+                    <th>Doanh thu</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model.TopDichVus)
+                {
+                    <tr>
+                        <td>
+                            @item.Ten
+                        </td>
+
+                        <td>
+                            @item.SoLuong
+                        </td>
+
+                        <td>
+                            @item.DoanhThu.ToString("N0") đ
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+
+    <section class="white-panel">
+        <h2>
+            Chỉ số bổ sung
+        </h2>
+
+        <div class="info-grid compact-info">
+            <article>
+                <small>
+                    Khách hàng mới
+                </small>
+
+                <strong>
+                    @Model.SoKhachHangMoi
+                </strong>
+            </article>
+
+            <article>
+                <small>
+                    Sản phẩm sắp hết
+                </small>
+
+                <strong>
+                    @Model.SoSanPhamSapHet
+                </strong>
+            </article>
+        </div>
+    </section>
+</div>

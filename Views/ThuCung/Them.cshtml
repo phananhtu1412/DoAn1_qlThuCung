@@ -1,0 +1,89 @@
+@model ThuCungFormViewModel
+
+@{
+    ViewData["Title"] = "Thêm thú cưng";
+}
+
+<div class="pet-form-layout">
+
+    <section class="form-card">
+
+        <span class="eyebrow">
+            THÚ CƯNG
+        </span>
+
+        <h1>
+            Thêm thú cưng
+        </h1>
+
+        <form asp-action="Them"
+              method="post"
+              enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <partial name="_Form"
+                     model="Model" />
+
+        </form>
+
+    </section>
+
+    <aside class="preview-card">
+
+        <h2>
+            Xem trước
+        </h2>
+
+        <img id="petPreviewImage"
+             src="~/images/pet-default.svg"
+             alt="Xem trước" />
+
+        <div>
+
+            <small>
+                Tên
+            </small>
+
+            <strong id="petPreviewName">
+                Chưa có
+            </strong>
+
+        </div>
+
+        <div>
+
+            <small>
+                Loài
+            </small>
+
+            <strong id="petPreviewType">
+                Chưa có
+            </strong>
+
+        </div>
+
+        <div>
+
+            <small>
+                Giống
+            </small>
+
+            <strong id="petPreviewBreed">
+                Chưa có
+            </strong>
+
+        </div>
+
+        <p>
+            Ảnh chỉ mang tính xem trước.
+        </p>
+
+    </aside>
+
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

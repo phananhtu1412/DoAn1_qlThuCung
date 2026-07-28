@@ -1,0 +1,73 @@
+@model LienHe
+
+@{
+    ViewData["Title"] = "Liên hệ";
+}
+
+<div class="two-column-page">
+    <section class="form-card">
+        <span class="eyebrow">LIÊN HỆ</span>
+        <h1>Gửi yêu cầu cho CutePets</h1>
+        <p>
+            Mọi thắc mắc về sản phẩm, đơn hàng hoặc dịch vụ sẽ được phản hồi sớm.
+        </p>
+
+        <form asp-action="LienHe" method="post">
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="validation-summary">
+            </div>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label asp-for="HoTen">Họ và tên</label>
+                    <input asp-for="HoTen" />
+                    <span asp-validation-for="HoTen"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" />
+                    <span asp-validation-for="Email"></span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label asp-for="SoDienThoai">Số điện thoại</label>
+                <input asp-for="SoDienThoai" />
+            </div>
+
+            <div class="field">
+                <label asp-for="TieuDe">Tiêu đề</label>
+                <input asp-for="TieuDe" />
+                <span asp-validation-for="TieuDe"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="NoiDung">Nội dung</label>
+                <textarea asp-for="NoiDung" rows="7"></textarea>
+                <span asp-validation-for="NoiDung"></span>
+            </div>
+
+            <button class="btn primary full" type="submit">
+                Gửi liên hệ
+            </button>
+        </form>
+    </section>
+
+    <aside class="contact-info-card">
+        <img src="~/images/contact.svg" alt="Liên hệ" />
+        <h2>CutePets luôn sẵn sàng hỗ trợ</h2>
+        <p>☎ Hotline: 0988 888 888</p>
+        <p>✉ support@cutepets.local</p>
+        <p>⌖ Cầu Giấy, Hà Nội</p>
+        <p>
+            Thời gian: 08:00 – 18:00, từ thứ Hai đến Chủ nhật.
+        </p>
+    </aside>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

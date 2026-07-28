@@ -1,0 +1,35 @@
+@model SanPhamFormViewModel
+
+@{
+    ViewData["Title"] = "Sửa sản phẩm";
+}
+
+<partial name="_AdminNav" />
+
+<section class="form-card">
+
+    <span class="eyebrow">
+        SẢN PHẨM
+    </span>
+
+    <h1>
+        Sửa sản phẩm
+    </h1>
+
+    <form asp-action="Sua"
+          asp-route-id="@Model.SanPhamId"
+          method="post"
+          enctype="multipart/form-data">
+
+        @Html.AntiForgeryToken()
+
+        <partial name="_Form" model="Model" />
+
+    </form>
+
+</section>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

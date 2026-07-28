@@ -1,0 +1,70 @@
+@model IEnumerable<NhaCungCap>
+
+@{
+    ViewData["Title"] = "Nhà cung cấp";
+}
+
+<partial name="_AdminNav" />
+
+<div class="section-title">
+    <div>
+        <span>
+            KHO HÀNG
+        </span>
+
+        <h1>
+            Nhà cung cấp
+        </h1>
+    </div>
+
+    <a class="btn primary"
+       asp-action="ThemNhaCungCap">
+        + Thêm nhà cung cấp
+    </a>
+</div>
+
+<div class="white-panel table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Mã</th>
+                <th>Tên nhà cung cấp</th>
+                <th>Số điện thoại</th>
+                <th>Email</th>
+                <th>Địa chỉ</th>
+                <th>Trạng thái</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @item.MaNhaCungCap
+                    </td>
+
+                    <td>
+                        @item.TenNhaCungCap
+                    </td>
+
+                    <td>
+                        @item.SoDienThoai
+                    </td>
+
+                    <td>
+                        @item.Email
+                    </td>
+
+                    <td>
+                        @item.DiaChi
+                    </td>
+
+                    <td>
+                        @(item.HoatDong ? "Hoạt động" : "Ngừng")
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

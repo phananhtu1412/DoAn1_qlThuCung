@@ -1,0 +1,117 @@
+@model ThuCung
+
+@{
+    ViewData["Title"] = "Chi tiết thú cưng";
+}
+
+<partial name="_AdminNav" />
+
+<div class="pet-profile-header">
+    <img class="pet-profile-image"
+         src="@(Model.HinhAnh ?? "/images/pet-default.svg")"
+         alt="@Model.TenThuCung" />
+
+    <div>
+        <span class="eyebrow">HỒ SƠ THÚ CƯNG</span>
+        <h1>@Model.TenThuCung</h1>
+        <p>Chủ nuôi: @Model.TaiKhoan?.HoTen</p>
+    </div>
+
+    <a class="btn secondary"
+       asp-action="Index">
+        Quay lại
+    </a>
+</div>
+
+<div class="info-grid">
+    <article>
+        <small>Loài</small>
+        <strong>@Model.Loai</strong>
+    </article>
+
+    <article>
+        <small>Giống</small>
+        <strong>@(Model.Giong ?? "Chưa cập nhật")</strong>
+    </article>
+
+    <article>
+        <small>Giới tính</small>
+        <strong>@(Model.GioiTinh ?? "Chưa cập nhật")</strong>
+    </article>
+
+    <article>
+        <small>Cân nặng</small>
+        <strong>@(Model.CanNang?.ToString("0.##") ?? "-") kg</strong>
+    </article>
+
+    <article>
+        <small>Màu lông</small>
+        <strong>@(Model.MauLong ?? "Chưa cập nhật")</strong>
+    </article>
+
+    <article>
+        <small>Ngày sinh</small>
+        <strong>@(Model.NgaySinh?.ToString("dd/MM/yyyy") ?? "Chưa cập nhật")</strong>
+    </article>
+</div>
+
+<section class="content-section white">
+    <h2>Ghi chú chăm sóc</h2>
+    <p>@(Model.GhiChu ?? "Chưa có ghi chú.")</p>
+</section>
+
+<section class="content-section white">
+    <div class="section-title small">
+        <div>
+            <span>LỊCH SỬ</span>
+            <h2>Các lần sử dụng dịch vụ</h2>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Mã lịch</th>
+                    <th>Dịch vụ</th>
+                    <th>Thời gian</th>
+                    <th>Nhân viên</th>
+                    <th>Kết quả chăm sóc</th>
+                    <th>Trạng thái</th>
+                    <th>Hóa đơn</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model.LichHens.OrderByDescending(x => x.ThoiGianHen))
+                {
+                    <tr>
+                        <td>@item.MaLichHen</td>
+                        <td>
+                            @string.Join(", ", item.ChiTietLichHens.Select(x => x.DichVu?.TenDichVu))
+                        </td>
+                        <td>@item.ThoiGianHen.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@(item.NhanVienPhuTrach?.HoTen ?? "Chưa phân công")</td>
+                        <td>@(item.KetQuaChamSoc ?? "Chưa cập nhật")</td>
+                        <td>@item.TrangThai</td>
+                        <td>
+                            @if (item.HoaDonDichVu != null)
+                            {
+                                <a class="btn small secondary"
+                                   asp-controller="HoaDonDichVu"
+                                   asp-action="ChiTiet"
+                                   asp-route-id="@item.HoaDonDichVu.HoaDonDichVuId">
+                                    Xem hóa đơn
+                                </a>
+                            }
+                            else
+                            {
+                                <span>Chưa có</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

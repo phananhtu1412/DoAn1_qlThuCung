@@ -1,0 +1,17 @@
+@model string
+
+@{
+    string anhDaiDien = string.IsNullOrWhiteSpace(Model)
+        ? "/images/product-default.svg"
+        : Model
+            .Split(
+                '|',
+                StringSplitOptions.RemoveEmptyEntries |
+                StringSplitOptions.TrimEntries
+            )
+            .FirstOrDefault() ?? "/images/product-default.svg";
+}
+
+<img class="product-image"
+     src="@anhDaiDien"
+     alt="Ảnh sản phẩm" />

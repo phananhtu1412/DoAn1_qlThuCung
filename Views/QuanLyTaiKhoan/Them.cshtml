@@ -1,0 +1,94 @@
+@model TaoTaiKhoanNhanVienViewModel
+
+@{
+    ViewData["Title"] = "Thêm tài khoản nhân viên";
+}
+
+<partial name="_AdminNav" />
+
+<section class="form-card narrow">
+    <div class="section-title small">
+        <div>
+            <span>QUẢN TRỊ</span>
+            <h1>Thêm tài khoản nội bộ</h1>
+            <p>Chỉ quản trị viên được tạo tài khoản nhân viên hoặc quản trị viên.</p>
+        </div>
+    </div>
+
+    <form asp-action="Them"
+          method="post">
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly"
+             class="validation-summary"></div>
+
+        <div class="form-grid">
+            <div class="field">
+                <label asp-for="HoTen"></label>
+                <input asp-for="HoTen" />
+                <span asp-validation-for="HoTen"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="TenDangNhap"></label>
+                <input asp-for="TenDangNhap" />
+                <span asp-validation-for="TenDangNhap"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" />
+                <span asp-validation-for="Email"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="SoDienThoai"></label>
+                <input asp-for="SoDienThoai" />
+                <span asp-validation-for="SoDienThoai"></span>
+            </div>
+        </div>
+
+        <div class="field">
+            <label asp-for="DiaChi"></label>
+            <input asp-for="DiaChi" />
+            <span asp-validation-for="DiaChi"></span>
+        </div>
+
+        <div class="form-grid">
+            <div class="field">
+                <label asp-for="MatKhau"></label>
+                <input asp-for="MatKhau" />
+                <span asp-validation-for="MatKhau"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="XacNhanMatKhau"></label>
+                <input asp-for="XacNhanMatKhau" />
+                <span asp-validation-for="XacNhanMatKhau"></span>
+            </div>
+        </div>
+
+        <div class="field">
+            <label asp-for="VaiTro"></label>
+
+            <select asp-for="VaiTro">
+                <option value="2">Nhân viên</option>
+                <option value="4">Quản trị viên</option>
+            </select>
+
+            <span asp-validation-for="VaiTro"></span>
+        </div>
+
+        <div class="button-row">
+            <button class="btn primary"
+                    type="submit">
+                Tạo tài khoản
+            </button>
+
+            <a class="btn secondary"
+               asp-action="Index">
+                Quay lại
+            </a>
+        </div>
+    </form>
+</section>

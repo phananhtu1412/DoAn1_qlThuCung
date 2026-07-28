@@ -1,0 +1,172 @@
+@model TaiKhoan
+
+@{
+    ViewData["Title"] = "Chi tiết khách hàng";
+}
+
+<partial name="_AdminNav" />
+
+<div class="section-title">
+    <div>
+        <span>KHÁCH HÀNG</span>
+        <h1>@Model.HoTen</h1>
+        <p>Tên đăng nhập: @Model.TenDangNhap</p>
+    </div>
+
+    <a class="btn secondary"
+       asp-action="Index">
+        Quay lại
+    </a>
+</div>
+
+<div class="info-grid">
+    <article>
+        <small>Email</small>
+        <strong>@Model.Email</strong>
+    </article>
+
+    <article>
+        <small>Số điện thoại</small>
+        <strong>@Model.SoDienThoai</strong>
+    </article>
+
+    <article>
+        <small>Địa chỉ</small>
+        <strong>@(Model.DiaChi ?? "Chưa cập nhật")</strong>
+    </article>
+
+    <article>
+        <small>Ngày tạo</small>
+        <strong>@Model.NgayTao.ToString("dd/MM/yyyy")</strong>
+    </article>
+</div>
+
+<section class="content-section white">
+    <div class="section-title small">
+        <div>
+            <span>THÚ CƯNG</span>
+            <h2>Danh sách thú cưng</h2>
+        </div>
+    </div>
+
+    <div class="product-grid">
+        @foreach (var thuCung in Model.ThuCungs)
+        {
+            <article class="product-card">
+                <img class="product-image"
+                     src="@(thuCung.HinhAnh ?? "/images/pet-default.svg")"
+                     alt="@thuCung.TenThuCung" />
+
+                <small>@thuCung.Loai</small>
+                <h3>@thuCung.TenThuCung</h3>
+                <p>@(thuCung.Giong ?? "Chưa cập nhật giống")</p>
+
+                <a class="btn small secondary"
+                   asp-controller="QuanLyThuCung"
+                   asp-action="ChiTiet"
+                   asp-route-id="@thuCung.ThuCungId">
+                    Xem lịch sử chăm sóc
+                </a>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="content-section white">
+    <div class="section-title small">
+        <div>
+            <span>ĐƠN HÀNG</span>
+            <h2>Lịch sử mua hàng</h2>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Ngày đặt</th>
+                    <th>Số sản phẩm</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th></th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var donHang in Model.DonHangs.OrderByDescending(x => x.NgayDat))
+                {
+                    <tr>
+                        <td>@donHang.MaDonHang</td>
+                        <td>@donHang.NgayDat.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@donHang.ChiTietDonHangs.Sum(x => x.SoLuong)</td>
+                        <td>@donHang.TongTien.ToString("N0") đ</td>
+                        <td>@donHang.TrangThaiDonHang</td>
+                        <td>
+                            <a class="btn small secondary"
+                               asp-controller="QuanLyDonHang"
+                               asp-action="ChiTiet"
+                               asp-route-id="@donHang.DonHangId">
+                                Chi tiết
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="content-section white">
+    <div class="section-title small">
+        <div>
+            <span>DỊCH VỤ</span>
+            <h2>Lịch sử chăm sóc</h2>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Mã lịch</th>
+                    <th>Thú cưng</th>
+                    <th>Dịch vụ</th>
+                    <th>Thời gian</th>
+                    <th>Trạng thái</th>
+                    <th>Hóa đơn</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var lichHen in Model.LichHenKhachHangs.OrderByDescending(x => x.ThoiGianHen))
+                {
+                    <tr>
+                        <td>@lichHen.MaLichHen</td>
+                        <td>@lichHen.ThuCung?.TenThuCung</td>
+                        <td>
+                            @string.Join(", ", lichHen.ChiTietLichHens.Select(x => x.DichVu?.TenDichVu))
+                        </td>
+                        <td>@lichHen.ThoiGianHen.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@lichHen.TrangThai</td>
+                        <td>
+                            @if (lichHen.HoaDonDichVu != null)
+                            {
+                                <a class="btn small secondary"
+                                   asp-controller="HoaDonDichVu"
+                                   asp-action="ChiTiet"
+                                   asp-route-id="@lichHen.HoaDonDichVu.HoaDonDichVuId">
+                                    Xem hóa đơn
+                                </a>
+                            }
+                            else
+                            {
+                                <span>Chưa có</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

@@ -1,0 +1,130 @@
+@model DonHang
+
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng";
+}
+
+<div class="section-title">
+    <div>
+        <span>
+            ĐƠN HÀNG
+        </span>
+
+        <h1>
+            @Model.MaDonHang
+        </h1>
+    </div>
+
+    <span class="status-chip">
+        @Model.TrangThaiDonHang
+    </span>
+</div>
+
+<div class="order-detail-grid">
+    <section class="white-panel">
+        <h2>
+            Sản phẩm
+        </h2>
+
+        @foreach (var item in Model.ChiTietDonHangs)
+        {
+            <div class="order-product-row">
+                <img src="@(item.SanPham?.HinhAnh ?? "/images/product-default.svg")"
+                     alt="Sản phẩm" />
+
+                <div>
+                    <strong>
+                        @item.SanPham?.TenSanPham
+                    </strong>
+
+                    <small>
+                        @item.DonGia.ToString("N0") đ
+                        ×
+                        @item.SoLuong
+                    </small>
+                </div>
+
+                <b>
+                    @item.ThanhTien.ToString("N0") đ
+                </b>
+            </div>
+        }
+    </section>
+
+    <aside class="white-panel">
+        <h2>
+            Thông tin nhận hàng
+        </h2>
+
+        <p>
+            <strong>
+                @Model.HoTen
+            </strong>
+        </p>
+
+        <p>
+            @Model.SoDienThoai
+        </p>
+
+        <p>
+            @Model.Email
+        </p>
+
+        <p>
+            @Model.DiaChiChiTiet,
+            @Model.PhuongXa,
+            @Model.QuanHuyen,
+            @Model.TinhThanh
+        </p>
+
+        <h2>
+            Thanh toán
+        </h2>
+
+        <p>
+            @Model.PhuongThucThanhToan
+        </p>
+
+        <span class="status-label">
+            @Model.TrangThaiThanhToan
+        </span>
+
+        <div class="summary-line">
+            <span>
+                Tạm tính
+            </span>
+
+            <strong>
+                @Model.TamTinh.ToString("N0") đ
+            </strong>
+        </div>
+<div class="summary-line grand">
+            <span>
+                Tổng cộng
+            </span>
+
+            <strong>
+                @Model.TongTien.ToString("N0") đ
+            </strong>
+        </div>
+
+        @if (Model.TrangThaiDonHang == TrangThaiDon.ChoXacNhan)
+        {
+            <form asp-action="Huy"
+                  method="post"
+                  onsubmit="return confirm('Bạn có chắc chắn muốn hủy đơn hàng không?');">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="id"
+                       value="@Model.DonHangId" />
+
+                <button class="btn danger full"
+                        type="submit">
+                    Hủy đơn hàng
+                </button>
+            </form>
+        }
+    </aside>
+</div>

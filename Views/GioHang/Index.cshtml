@@ -1,0 +1,169 @@
+@model GioHangViewModel
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<div class="cart-page">
+    <section class="cart-panel">
+        <h1>
+            Giỏ hàng của bạn
+
+            <span>
+                (
+                <b id="cartCount">
+                    @Model.TongSoLuong
+                </b>
+                sản phẩm
+                )
+            </span>
+        </h1>
+
+        @if (!Model.ChiTietGioHangs.Any())
+        {
+            <div class="empty-state">
+                <img src="~/images/empty-cart.svg"
+                     alt="Giỏ hàng trống" />
+
+                <h2>
+                    Giỏ hàng đang trống
+                </h2>
+
+                <a class="btn primary"
+                   asp-controller="SanPham"
+                   asp-action="Index">
+                    Tiếp tục mua hàng
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="table-wrap">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Sản phẩm</th>
+                            <th>Giá</th>
+                            <th>Số lượng</th>
+                            <th>Thành tiền</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model.ChiTietGioHangs)
+                        {
+                            <tr data-cart-row
+                                data-id="@item.ChiTietGioHangId">
+
+                                <td>
+                                    <div class="cart-product">
+                                        <img src="@(item.SanPham?.HinhAnh ?? "/images/product-default.svg")"
+                                             alt="@item.SanPham?.TenSanPham" />
+
+                                        <strong>
+                                            @item.SanPham?.TenSanPham
+                                        </strong>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    @item.DonGia.ToString("N0") đ
+                                </td>
+
+                                <td>
+                                    <div class="quantity-control">
+                                        <button type="button"
+                                                data-quantity-minus>
+                                            −
+                                        </button>
+
+                                        <input type="number"
+                                               data-quantity-input
+                                               min="1"
+                                               max="@item.SanPham?.SoLuongTon"
+                                               value="@item.SoLuong" />
+
+                                        <button type="button"
+                                                data-quantity-plus>
+                                            +
+                                        </button>
+                                    </div>
+
+                                    <small data-cart-error
+                                           class="field-error">
+                                    </small>
+                                </td>
+
+                                <td>
+                                    <strong data-line-total>
+                                        @item.ThanhTien.ToString("N0") đ
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    <form asp-action="Xoa"
+                                          method="post"
+                                          onsubmit="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này khỏi giỏ hàng không?');">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@item.ChiTietGioHangId" />
+
+                                        <button class="btn danger"
+                                                type="submit">
+                                            Xóa
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <a class="btn secondary"
+               asp-controller="SanPham"
+               asp-action="Index">
+                Tiếp tục mua hàng
+            </a>
+        }
+    </section>
+
+    <aside class="order-summary">
+        <h2>
+            Tổng kết đơn hàng
+        </h2>
+
+        <div>
+            <span>
+                Tạm tính
+            </span>
+
+            <strong id="cartSubtotal">
+                @Model.TamTinh.ToString("N0") đ
+            </strong>
+        </div>
+
+        <div class="summary-total">
+            <span>
+                Thành tiền
+            </span>
+
+            <strong id="cartTotal">
+                @Model.TamTinh.ToString("N0") đ
+            </strong>
+        </div>
+
+        @if (Model.ChiTietGioHangs.Any())
+        {
+            <a class="btn primary full"
+               asp-controller="ThanhToan"
+               asp-action="Index">
+                Thực hiện thanh toán
+            </a>
+        }
+    </aside>
+</div>

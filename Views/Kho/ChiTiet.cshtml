@@ -1,0 +1,126 @@
+@model PhieuNhap
+
+@{
+    ViewData["Title"] = "Chi tiết phiếu nhập";
+}
+
+<partial name="_AdminNav" />
+
+<div class="section-title">
+    <div>
+        <span>
+            PHIẾU NHẬP
+        </span>
+
+        <h1>
+            @Model.MaPhieuNhap
+        </h1>
+    </div>
+
+    <a class="btn secondary"
+       asp-action="Index">
+        Quay lại
+    </a>
+</div>
+
+<div class="order-detail-grid">
+    <section class="white-panel">
+        <h2>
+            Danh sách mặt hàng
+        </h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th>Số lượng</th>
+                        <th>Đơn giá nhập</th>
+                        <th>Thành tiền</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.ChiTietPhieuNhaps)
+                    {
+                        <tr>
+                            <td>
+                                @item.SanPham?.TenSanPham
+                            </td>
+
+                            <td>
+                                @item.SoLuong
+                            </td>
+
+                            <td>
+                                @item.DonGiaNhap.ToString("N0") đ
+                            </td>
+
+                            <td>
+                                @item.ThanhTien.ToString("N0") đ
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="summary-line grand">
+            <span>
+                Tổng tiền
+            </span>
+
+            <strong>
+                @Model.TongTien.ToString("N0") đ
+            </strong>
+        </div>
+    </section>
+
+    <aside class="white-panel">
+        <h2>
+            Thông tin phiếu nhập
+        </h2>
+
+        <p>
+            <strong>
+                Nhà cung cấp:
+            </strong>
+
+            @Model.NhaCungCap?.TenNhaCungCap
+        </p>
+
+        <p>
+            <strong>
+                Ngày nhập:
+            </strong>
+
+            @Model.NgayNhap.ToString("dd/MM/yyyy HH:mm")
+        </p>
+
+        <p>
+            <strong>
+                Nhân viên:
+            </strong>
+
+            @Model.NhanVien?.HoTen
+        </p>
+
+        <p>
+            <strong>
+                Trạng thái:
+            </strong>
+
+            @Model.TrangThai
+        </p>
+
+        <p>
+            <strong>
+                Ghi chú:
+            </strong>
+
+            @(string.IsNullOrWhiteSpace(Model.GhiChu)
+                ? "Không có"
+                : Model.GhiChu)
+        </p>
+    </aside>
+</div>

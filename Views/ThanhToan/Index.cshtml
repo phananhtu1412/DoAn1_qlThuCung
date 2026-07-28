@@ -1,0 +1,214 @@
+@model ThanhToanViewModel
+
+@{
+    ViewData["Title"] = "Thanh toán";
+
+    var chiTiets = ViewBag.ChiTiet as IEnumerable<ChiTietGioHang> ?? Enumerable.Empty<ChiTietGioHang>();
+}
+
+<div class="checkout-page">
+    <section class="checkout-form-card">
+        <span class="eyebrow">
+            THÔNG TIN ĐẶT HÀNG
+        </span>
+
+        <h1>
+            Thanh toán
+        </h1>
+
+        <form asp-action="DatHang"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="validation-summary">
+            </div>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label asp-for="HoTen"></label>
+
+                    <input asp-for="HoTen" />
+
+                    <span asp-validation-for="HoTen"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="SoDienThoai"></label>
+
+                    <input asp-for="SoDienThoai" />
+
+                    <span asp-validation-for="SoDienThoai"></span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label asp-for="Email"></label>
+
+                <input asp-for="Email" />
+
+                <span asp-validation-for="Email"></span>
+            </div>
+
+            <div class="form-grid three">
+                <div class="field">
+                    <label asp-for="TinhThanh"></label>
+
+                    <input asp-for="TinhThanh" />
+
+                    <span asp-validation-for="TinhThanh"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="QuanHuyen"></label>
+
+                    <input asp-for="QuanHuyen" />
+
+                    <span asp-validation-for="QuanHuyen"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="PhuongXa"></label>
+
+                    <input asp-for="PhuongXa" />
+
+                    <span asp-validation-for="PhuongXa"></span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label asp-for="DiaChiChiTiet"></label>
+
+                <input asp-for="DiaChiChiTiet" />
+
+                <span asp-validation-for="DiaChiChiTiet"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="GhiChu"></label>
+
+                <textarea asp-for="GhiChu"
+                          rows="3"></textarea>
+            </div>
+
+            <div class="field">
+                <label asp-for="PhuongThucThanhToan"></label>
+
+                <div class="payment-options">
+                    <label>
+                        <input asp-for="PhuongThucThanhToan"
+                               type="radio"
+                               value="@PhuongThucThanhToan.KhiNhanHang" />
+
+                        Thanh toán khi nhận hàng
+                    </label>
+
+                    <label>
+                        <input asp-for="PhuongThucThanhToan"
+                               type="radio"
+                               value="@PhuongThucThanhToan.ChuyenKhoan" />
+
+                        Chuyển khoản bằng mã QR
+                    </label>
+                </div>
+
+                <span asp-validation-for="PhuongThucThanhToan"></span>
+            </div>
+
+            <div id="bankTransferBox"
+                 class="bank-transfer-box"
+                 hidden>
+
+                <h3>
+                    Quét mã QR chuyển khoản
+                </h3>
+
+                <img class="payment-qr"
+                     src="@ViewBag.QrUrl"
+                     alt="Mã QR thanh toán @Model.TongTien.ToString("N0") đồng" />
+
+                <p>
+                    Ngân hàng:
+                    <strong>
+                        @ViewBag.BankName
+                    </strong>
+                </p>
+
+                <p>
+                    Số tài khoản:
+                    <strong>
+                        @ViewBag.BankAccount
+                    </strong>
+                </p>
+
+                <p>
+                    Chủ tài khoản:
+                    <strong>
+                        @ViewBag.BankOwner
+                    </strong>
+                </p>
+
+                <p>
+                    Số tiền tự điền khi quét:
+                    <strong>
+                        @Model.TongTien.ToString("N0") đ
+                    </strong>
+                </p>
+
+                <small>
+                    Sau khi tạo đơn, trang đặt hàng thành công sẽ hiển thị mã QR có đúng mã đơn hàng.
+                </small>
+            </div>
+
+            <button class="btn primary full"
+                    type="submit">
+                Xác nhận đặt hàng
+            </button>
+        </form>
+    </section>
+
+    <aside class="checkout-summary">
+        <h2>
+            Đơn hàng của bạn
+        </h2>
+
+        @foreach (var item in chiTiets)
+        {
+            <div class="checkout-product-row">
+                <partial name="_ProductImage"
+                         model="item.SanPham?.HinhAnh ?? string.Empty" />
+
+                <div>
+                    <strong>
+                        @item.SanPham?.TenSanPham
+                    </strong>
+
+                    <small>
+                        @item.SoLuong × @item.DonGia.ToString("N0") đ
+                    </small>
+                </div>
+
+                <span>
+                    @((item.DonGia * item.SoLuong).ToString("N0")) đ
+                </span>
+            </div>
+        }
+
+        <div class="summary-total-row">
+            <span>
+                Tổng tiền
+            </span>
+
+            <strong>
+                @Model.TongTien.ToString("N0") đ
+            </strong>
+        </div>
+
+    </aside>
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,82 @@
+@model IEnumerable<ThuCung>
+
+@{
+    ViewData["Title"] = "Quản lý thú cưng";
+}
+
+<partial name="_AdminNav" />
+
+<div class="section-title">
+    <div>
+        <span>THÚ CƯNG</span>
+        <h1>Danh sách thú cưng của khách hàng</h1>
+    </div>
+</div>
+
+<form class="inline-filter"
+      method="get">
+    <input name="tuKhoa"
+           value="@ViewBag.TuKhoa"
+           placeholder="Tên thú cưng, chủ nuôi hoặc giống" />
+
+    <select name="loai">
+        <option value="">Tất cả loài</option>
+        <option value="Chó">Chó</option>
+        <option value="Mèo">Mèo</option>
+        <option value="Khác">Khác</option>
+    </select>
+
+    <button class="btn primary"
+            type="submit">
+        Tìm kiếm
+    </button>
+</form>
+
+<div class="white-panel table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Ảnh</th>
+                <th>Thú cưng</th>
+                <th>Chủ nuôi</th>
+                <th>Loài</th>
+                <th>Giống</th>
+                <th>Cân nặng</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="table-pet">
+                        <img src="@(item.HinhAnh ?? "/images/pet-default.svg")"
+                             alt="@item.TenThuCung" />
+                    </td>
+
+                    <td>
+                        <strong>@item.TenThuCung</strong>
+                    </td>
+
+                    <td>
+                        <div>@item.TaiKhoan?.HoTen</div>
+                        <small>@item.TaiKhoan?.SoDienThoai</small>
+                    </td>
+
+                    <td>@item.Loai</td>
+                    <td>@(item.Giong ?? "-")</td>
+                    <td>@(item.CanNang?.ToString("0.##") ?? "-") kg</td>
+
+                    <td>
+                        <a class="btn small secondary"
+                           asp-action="ChiTiet"
+                           asp-route-id="@item.ThuCungId">
+                            Chi tiết
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,105 @@
+@model IEnumerable<DichVu>
+
+@{
+    ViewData["Title"] = "Quản lý dịch vụ";
+}
+
+<partial name="_AdminNav" />
+
+<div class="section-title">
+    <div>
+        <span>
+            QUẢN LÝ
+        </span>
+
+        <h1>
+            Quản lý dịch vụ
+        </h1>
+    </div>
+
+    <a class="btn primary"
+       asp-action="Them">
+        + Thêm dịch vụ
+    </a>
+</div>
+
+<div class="white-panel table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Mã</th>
+                <th>Dịch vụ</th>
+                <th>Giá dưới 5kg</th>
+                <th>5–10kg</th>
+                <th>Trên 10kg</th>
+                <th>Thời gian</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @item.MaDichVu
+                    </td>
+
+                    <td>
+                        @item.TenDichVu
+                    </td>
+
+                    <td>
+                        @item.GiaDuoi5Kg.ToString("N0") đ
+                    </td>
+
+                    <td>
+                        @item.GiaTu5Den10Kg.ToString("N0") đ
+                    </td>
+
+                    <td>
+                        @item.GiaTren10Kg.ToString("N0") đ
+                    </td>
+
+                    <td>
+                        @item.ThoiLuongPhut phút
+                    </td>
+
+                    <td>
+                        @(item.HoatDong ? "Hoạt động" : "Đã xóa")
+                    </td>
+
+                    <td>
+                        <div class="action-horizontal">
+                            <a class="btn small secondary"
+                               asp-action="Sua"
+                               asp-route-id="@item.DichVuId">
+                                Sửa
+                            </a>
+
+                            @if (item.HoatDong)
+                            {
+                                <form asp-action="Xoa"
+                                      method="post"
+                                      onsubmit="return confirm('Bạn có chắc chắn muốn xóa dịch vụ này không?');">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@item.DichVuId" />
+
+                                    <button class="btn small danger"
+                                            type="submit">
+                                        Xóa
+                                    </button>
+                                </form>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

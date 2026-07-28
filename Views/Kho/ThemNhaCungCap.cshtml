@@ -1,0 +1,88 @@
+@model NhaCungCap
+
+@{
+    ViewData["Title"] = "Thêm nhà cung cấp";
+}
+
+<partial name="_AdminNav" />
+
+<section class="form-card narrow">
+    <h1>
+        Thêm nhà cung cấp
+    </h1>
+
+    <form asp-action="ThemNhaCungCap"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly"
+             class="validation-summary">
+        </div>
+
+        <div class="field">
+            <label asp-for="MaNhaCungCap">
+                Mã nhà cung cấp
+            </label>
+
+            <input asp-for="MaNhaCungCap" />
+
+            <span asp-validation-for="MaNhaCungCap">
+            </span>
+        </div>
+
+        <div class="field">
+            <label asp-for="TenNhaCungCap">
+                Tên nhà cung cấp
+            </label>
+
+            <input asp-for="TenNhaCungCap" />
+
+            <span asp-validation-for="TenNhaCungCap">
+            </span>
+        </div>
+
+        <div class="field">
+            <label asp-for="SoDienThoai">
+                Số điện thoại
+            </label>
+
+            <input asp-for="SoDienThoai" />
+
+            <span asp-validation-for="SoDienThoai">
+            </span>
+        </div>
+
+        <div class="field">
+            <label asp-for="Email">
+            </label>
+
+            <input asp-for="Email" />
+
+            <span asp-validation-for="Email">
+            </span>
+        </div>
+
+        <div class="field">
+            <label asp-for="DiaChi">
+                Địa chỉ
+            </label>
+
+            <textarea asp-for="DiaChi"
+                      rows="4"></textarea>
+
+            <span asp-validation-for="DiaChi">
+            </span>
+        </div>
+
+        <button class="btn primary full"
+                type="submit">
+            Lưu nhà cung cấp
+        </button>
+    </form>
+</section>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

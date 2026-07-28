@@ -1,0 +1,130 @@
+@model TaoPhieuNhapViewModel
+
+@{
+    ViewData["Title"] = "Tạo phiếu nhập";
+
+    var sanPhams = ViewBag.SanPhams as List<SanPham> ?? new();
+}
+
+<partial name="_AdminNav" />
+
+<section class="form-card wide">
+    <span class="eyebrow">
+        KHO HÀNG
+    </span>
+
+    <h1>
+        Tạo phiếu nhập
+    </h1>
+
+    <form asp-action="TaoPhieuNhap"
+          method="post"
+          id="importForm">
+
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly"
+             class="validation-summary">
+        </div>
+
+        <div class="field">
+            <label asp-for="NhaCungCapId">
+                Nhà cung cấp
+            </label>
+
+            <select asp-for="NhaCungCapId"
+                    asp-items="ViewBag.NhaCungCapId">
+
+                <option value="">
+                    -- Chọn nhà cung cấp --
+                </option>
+            </select>
+
+            <span asp-validation-for="NhaCungCapId">
+            </span>
+        </div>
+
+        <div class="import-table"
+             id="importRows">
+
+            <div class="import-header">
+                <span>Sản phẩm</span>
+                <span>Số lượng</span>
+                <span>Đơn giá nhập</span>
+                <span>Thành tiền</span>
+                <span></span>
+            </div>
+
+            @for (int i = 0; i < Model.ChiTiets.Count; i++)
+            {
+                <div class="import-row">
+                    <select asp-for="ChiTiets[i].SanPhamId">
+                        <option value="">
+                            -- Chọn sản phẩm --
+                        </option>
+
+                        @foreach (var sp in sanPhams)
+                        {
+                            <option value="@sp.SanPhamId">
+                                @sp.MaSanPham - @sp.TenSanPham
+                            </option>
+                        }
+                    </select>
+
+                    <input asp-for="ChiTiets[i].SoLuong"
+                           type="number"
+                           min="1" />
+
+                    <input asp-for="ChiTiets[i].DonGiaNhap"
+                           type="number"
+                           min="0" />
+
+                    <strong data-import-total>
+                        0 đ
+                    </strong>
+
+                    <button class="btn small danger remove-import-row"
+                            type="button">
+                        Xóa
+                    </button>
+                </div>
+            }
+        </div>
+
+        <button class="btn secondary full"
+                id="addImportRow"
+                type="button">
+            + Thêm mặt hàng
+        </button>
+
+        <div class="field">
+            <label asp-for="GhiChu">
+                Ghi chú
+            </label>
+
+            <textarea asp-for="GhiChu"
+                      rows="4"></textarea>
+
+            <span asp-validation-for="GhiChu">
+            </span>
+        </div>
+
+        <div class="import-grand-total">
+            Tổng tiền:
+
+            <strong id="importGrandTotal">
+                0 đ
+            </strong>
+        </div>
+
+        <button class="btn primary"
+                type="submit">
+            Lưu phiếu nhập
+        </button>
+    </form>
+</section>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,224 @@
+@model HoaDonDichVuViewModel
+
+@{
+    ViewData["Title"] = "Hóa đơn dịch vụ chăm sóc";
+
+    var hoaDons = ViewBag.HoaDons as List<HoaDonDichVu> ?? new();
+}
+
+<partial name="_AdminNav" />
+
+<div class="section-title">
+    <div>
+        <span>
+            THANH TOÁN
+        </span>
+
+        <h1>
+            Hóa đơn dịch vụ chăm sóc
+        </h1>
+
+        <p>
+            Tạo hóa đơn sau khi lịch hẹn hoàn thành.
+        </p>
+    </div>
+</div>
+
+<div class="stat-grid">
+    <article>
+        <span>
+            ▣
+        </span>
+
+        <small>
+            Hóa đơn hôm nay
+        </small>
+
+        <strong>
+            @ViewBag.HoaDonHomNay
+        </strong>
+    </article>
+
+    <article>
+        <span>
+            ✓
+        </span>
+
+        <small>
+            Đã thanh toán
+        </small>
+
+        <strong>
+            @ViewBag.DaThanhToan
+        </strong>
+    </article>
+
+    <article>
+        <span>
+            ◷
+        </span>
+
+        <small>
+            Chờ thanh toán
+        </small>
+
+        <strong>
+            @ViewBag.ChoThanhToan
+        </strong>
+    </article>
+
+    <article>
+        <span>
+            ₫
+        </span>
+
+        <small>
+            Doanh thu dịch vụ
+        </small>
+
+        <strong>
+            @(((decimal)ViewBag.DoanhThu).ToString("N0")) đ
+        </strong>
+    </article>
+</div>
+
+<div class="service-payment-layout">
+    <section class="form-card">
+        <h2>
+            Thông tin hóa đơn
+        </h2>
+
+        <form asp-action="Tao"
+              method="post"
+              id="serviceInvoiceForm">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="validation-summary">
+            </div>
+
+            <div class="field">
+                <label asp-for="LichHenId">
+                    Lịch hẹn
+                </label>
+
+                <select asp-for="LichHenId"
+                        asp-items="ViewBag.LichHenId"
+                        id="invoiceAppointment">
+
+                    <option value="">
+                        -- Chọn lịch hẹn --
+                    </option>
+                </select>
+
+                <span asp-validation-for="LichHenId">
+                </span>
+            </div>
+
+            <div id="appointmentInvoiceInfo"
+                 class="invoice-info-placeholder">
+                Chọn lịch hẹn để xem khách hàng, thú cưng, dịch vụ và đơn giá.
+            </div>
+
+            <div class="field">
+                <label asp-for="GiamGia">
+                    Giảm giá
+                </label>
+
+                <input asp-for="GiamGia"
+                       type="number"
+                       min="0" />
+
+                <span asp-validation-for="GiamGia">
+                </span>
+            </div>
+
+            <div class="payment-method-tabs">
+                <label>
+                    <input asp-for="PhuongThucThanhToan"
+                           type="radio"
+                           value="@PhuongThucThanhToan.TienMat"
+                           checked />
+
+                    Tiền mặt
+                </label>
+
+                <label>
+                    <input asp-for="PhuongThucThanhToan"
+                           type="radio"
+                           value="@PhuongThucThanhToan.ChuyenKhoan" />
+
+                    Chuyển khoản
+                </label>
+            </div>
+
+            <span asp-validation-for="PhuongThucThanhToan">
+            </span>
+
+            <div class="field">
+                <label asp-for="SoTienKhachTra">
+                    Số tiền khách trả
+                </label>
+
+                <input asp-for="SoTienKhachTra"
+                       type="number"
+                       min="0" />
+
+                <span asp-validation-for="SoTienKhachTra">
+                </span>
+            </div>
+
+            <button class="btn primary full"
+                    type="submit">
+                Xác nhận thanh toán
+            </button>
+        </form>
+    </section>
+
+    <aside class="white-panel">
+        <h2>
+            Hóa đơn gần đây
+        </h2>
+
+        @if (!hoaDons.Any())
+        {
+            <p class="empty-cell">
+                Chưa có hóa đơn gần đây.
+            </p>
+        }
+        else
+        {
+            @foreach (var item in hoaDons)
+            {
+                <div class="recent-invoice">
+                    <div>
+                        <strong>
+                            @item.MaHoaDon
+                        </strong>
+
+                        <small>
+                            @item.LichHen?.KhachHang?.HoTen
+                            ·
+                            @item.NgayTao.ToString("dd/MM/yyyy")
+                        </small>
+                    </div>
+
+                    <span>
+                        @item.TongTien.ToString("N0") đ
+                    </span>
+
+                    <a asp-action="ChiTiet"
+                       asp-route-id="@item.HoaDonDichVuId">
+                        Xem
+                    </a>
+                </div>
+            }
+        }
+    </aside>
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,22 @@
+@model DanhMuc
+
+@{
+    ViewData["Title"] = "Sửa danh mục";
+}
+
+<partial name="_AdminNav" />
+
+<section class="form-card narrow">
+    <h1>Sửa danh mục</h1>
+
+    <form asp-action="Sua"
+          asp-route-id="@Model.DanhMucId"
+          method="post">
+        @Html.AntiForgeryToken()
+        <partial name="_Form" model="Model" />
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

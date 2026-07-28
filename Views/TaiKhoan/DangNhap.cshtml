@@ -1,0 +1,126 @@
+@model DangNhapViewModel
+
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<div class="auth-page">
+
+    <aside class="auth-art">
+
+        <img src="~/images/auth-pets.svg"
+             alt="CutePets" />
+
+        <h2>
+            Chăm sóc thú cưng dễ dàng hơn
+        </h2>
+
+        <p>
+            Đăng nhập để tiếp tục mua sắm và theo dõi hồ sơ thú cưng.
+        </p>
+
+    </aside>
+
+    <section class="auth-card">
+
+        <span class="eyebrow">
+            CHÀO MỪNG TRỞ LẠI
+        </span>
+
+        <h1>
+            Đăng nhập
+        </h1>
+
+        <form asp-action="DangNhap"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input asp-for="ReturnUrl"
+                   type="hidden" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="validation-summary">
+            </div>
+
+            <div class="field">
+                <label asp-for="TenDangNhap"></label>
+
+                <input asp-for="TenDangNhap"
+                       placeholder="Nhập tài khoản đăng nhập"
+                       autocomplete="username" />
+
+                <span asp-validation-for="TenDangNhap"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="field">
+
+                <label asp-for="MatKhau"></label>
+
+                <input asp-for="MatKhau"
+                       type="password"
+                       placeholder="Nhập mật khẩu"
+                       autocomplete="current-password" />
+
+                <span asp-validation-for="MatKhau"
+                      class="field-validation-error">
+                </span>
+
+            </div>
+
+            <label class="checkbox-line">
+
+                <input asp-for="GhiNho" />
+
+                <span>
+                    Ghi nhớ đăng nhập
+                </span>
+
+            </label>
+
+            <button class="btn primary full"
+                    type="submit">
+                Đăng nhập
+            </button>
+
+            <p class="form-note">
+
+                Chưa có tài khoản?
+
+                <a asp-action="DangKy">
+                    Đăng ký
+                </a>
+
+            </p>
+
+        </form>
+
+        <div class="demo-accounts">
+
+            <strong>
+                Tài khoản kiểm thử
+            </strong>
+
+            <span>
+                admin / Admin123
+            </span>
+
+            <span>
+                staff / Staff123
+            </span>
+
+            <span>
+                customer / Customer123
+            </span>
+
+        </div>
+
+    </section>
+
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

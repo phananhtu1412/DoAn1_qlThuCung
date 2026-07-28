@@ -1,0 +1,74 @@
+@{
+    int vaiTro = Context.Session.GetInt32("VaiTro") ?? 0;
+}
+
+<nav class="admin-nav">
+    <a asp-controller="QuanTri"
+       asp-action="Index">
+        Tổng quan
+    </a>
+
+    <a asp-controller="QuanLyDanhMuc"
+       asp-action="Index">
+        Danh mục
+    </a>
+
+    <a asp-controller="QuanLySanPham"
+       asp-action="Index">
+        Sản phẩm
+    </a>
+
+    <a asp-controller="QuanLyDichVu"
+       asp-action="Index">
+        Dịch vụ
+    </a>
+
+
+    <a asp-controller="QuanLyKhachHang"
+       asp-action="Index">
+        Khách hàng
+    </a>
+
+    <a asp-controller="QuanLyThuCung"
+       asp-action="Index">
+        Thú cưng
+    </a>
+
+    <a asp-controller="QuanLyDonHang"
+       asp-action="Index">
+        Đơn hàng
+    </a>
+
+    <a asp-controller="QuanLyLichHen"
+       asp-action="Index">
+        Lịch chăm sóc
+    </a>
+
+    <a asp-controller="Kho"
+       asp-action="Index">
+        Kho hàng
+    </a>
+
+    <a asp-controller="HoaDonDichVu"
+       asp-action="Index">
+        Hóa đơn dịch vụ
+    </a>
+
+    <a asp-controller="QuanLyLienHe"
+       asp-action="Index">
+        Liên hệ
+    </a>
+
+    @if (vaiTro == VaiTro.QuanTriVien)
+    {
+        <a asp-controller="BaoCao"
+           asp-action="Index">
+            Báo cáo
+        </a>
+
+        <a asp-controller="QuanLyTaiKhoan"
+           asp-action="Index">
+            Tài khoản
+        </a>
+    }
+</nav>

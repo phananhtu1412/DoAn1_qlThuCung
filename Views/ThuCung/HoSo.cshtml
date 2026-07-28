@@ -1,0 +1,204 @@
+@model ThuCung
+
+@{
+    ViewData["Title"] = "Hồ sơ chăm sóc thú cưng";
+
+    var lichSu = Model.LichHens
+        .OrderByDescending(x => x.ThoiGianHen)
+        .ToList();
+}
+
+<div class="breadcrumb">
+    <a asp-controller="ThuCung"
+       asp-action="Index">
+        Thú cưng của tôi
+    </a>
+
+    <span>
+        ›
+    </span>
+
+    <span>
+        @Model.TenThuCung
+    </span>
+</div>
+
+<section class="pet-profile-header white-panel">
+    <img class="pet-profile-image"
+         src="@(Model.HinhAnh ?? "/images/pet-default.svg")"
+         alt="@Model.TenThuCung" />
+
+    <div>
+        <span class="eyebrow">
+            HỒ SƠ CHĂM SÓC
+        </span>
+
+        <h1>
+            @Model.TenThuCung
+        </h1>
+
+        <p>
+            @Model.Loai
+            @if (!string.IsNullOrWhiteSpace(Model.Giong))
+            {
+                <span>
+                    - @Model.Giong
+                </span>
+            }
+        </p>
+
+        <div class="button-row">
+            <a class="btn primary"
+               asp-controller="LichHen"
+               asp-action="DatLich"
+               asp-route-thuCungId="@Model.ThuCungId">
+                Đặt lịch chăm sóc
+            </a>
+
+            <a class="btn secondary"
+               asp-action="Sua"
+               asp-route-id="@Model.ThuCungId">
+                Cập nhật thông tin
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="white-panel">
+    <h2>
+        Thông tin thú cưng
+    </h2>
+
+    <div class="info-grid">
+        <article>
+            <small>
+                Loài
+            </small>
+
+            <strong>
+                @Model.Loai
+            </strong>
+        </article>
+
+        <article>
+            <small>
+                Giống
+            </small>
+
+            <strong>
+                @(Model.Giong ?? "Chưa cập nhật")
+            </strong>
+        </article>
+
+        <article>
+            <small>
+                Giới tính
+            </small>
+
+            <strong>
+                @(Model.GioiTinh ?? "Chưa cập nhật")
+            </strong>
+        </article>
+
+        <article>
+            <small>
+                Cân nặng
+            </small>
+
+            <strong>
+                @(Model.CanNang.HasValue ? $"{Model.CanNang:N1} kg" : "Chưa cập nhật")
+            </strong>
+        </article>
+
+        <article>
+            <small>
+                Màu lông
+            </small>
+
+            <strong>
+                @(Model.MauLong ?? "Chưa cập nhật")
+            </strong>
+        </article>
+
+        <article class="wide">
+            <small>
+                Ghi chú chăm sóc
+            </small>
+
+            <strong>
+                @(Model.GhiChu ?? "Chưa có ghi chú")
+            </strong>
+        </article>
+    </div>
+</section>
+
+<section class="white-panel">
+    <div class="section-title small">
+        <h2>
+            Lịch sử sử dụng dịch vụ
+        </h2>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Ngày</th>
+                    <th>Dịch vụ</th>
+                    <th>Trạng thái</th>
+                    <th>Kết quả chăm sóc</th>
+                    <th>Hóa đơn</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (!lichSu.Any())
+                {
+                    <tr>
+                        <td colspan="5">
+                            Thú cưng chưa sử dụng dịch vụ chăm sóc nào.
+                        </td>
+                    </tr>
+                }
+
+                @foreach (var item in lichSu)
+                {
+                    <tr>
+                        <td>
+                            @item.ThoiGianHen.ToString("dd/MM/yyyy HH:mm")
+                        </td>
+
+                        <td>
+                            @string.Join(", ", item.ChiTietLichHens.Select(x => x.DichVu?.TenDichVu))
+                        </td>
+
+                        <td>
+                            @item.TrangThai
+                        </td>
+
+                        <td>
+                            @(item.KetQuaChamSoc ?? "-")
+                        </td>
+
+                        <td>
+                            @if (item.HoaDonDichVu != null)
+                            {
+                                <a asp-controller="HoaDonDichVu"
+                                   asp-action="ChiTiet"
+                                   asp-route-id="@item.HoaDonDichVu.HoaDonDichVuId">
+                                    @item.HoaDonDichVu.MaHoaDon
+                                </a>
+                            }
+                            else
+                            {
+                                <span>
+                                    -
+                                </span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

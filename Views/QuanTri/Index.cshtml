@@ -1,0 +1,274 @@
+@{
+    ViewData["Title"] = "Tổng quan quản trị";
+
+    var sanPhamSapHet = ViewBag.SapHetHang as List<SanPham> ?? new();
+    var dichVus = ViewBag.DichVus as List<DichVu> ?? new();
+}
+
+<partial name="_AdminNav" />
+
+<div class="admin-heading">
+    <div>
+        <span class="eyebrow">
+            BẢNG ĐIỀU KHIỂN
+        </span>
+
+        <h1>
+            Tổng quan quản trị
+        </h1>
+    </div>
+
+    <form class="date-filter"
+          method="get">
+
+        <input type="date"
+               name="tuNgay"
+               value="@(((DateTime)ViewBag.TuNgay).ToString("yyyy-MM-dd"))" />
+
+        <input type="date"
+               name="denNgay"
+               value="@(((DateTime)ViewBag.DenNgay).ToString("yyyy-MM-dd"))" />
+
+        <button class="btn primary"
+                type="submit">
+            Xem
+        </button>
+    </form>
+</div>
+
+@if ((bool)ViewBag.LaQuanTriVien)
+{
+    <div class="stat-grid five">
+        <article>
+            <small>
+                Doanh thu sản phẩm
+            </small>
+
+            <strong>
+                @(((decimal)ViewBag.DoanhThuSanPham).ToString("N0")) đ
+            </strong>
+        </article>
+
+        <article>
+            <small>
+                Doanh thu dịch vụ
+            </small>
+
+            <strong>
+                @(((decimal)ViewBag.DoanhThuDichVu).ToString("N0")) đ
+            </strong>
+        </article>
+
+        <article>
+            <small>
+                Tổng doanh thu
+            </small>
+
+            <strong>
+                @(((decimal)ViewBag.TongDoanhThu).ToString("N0")) đ
+            </strong>
+        </article>
+
+        <article>
+            <small>
+                Lịch chăm sóc
+            </small>
+
+            <strong>
+                @ViewBag.LichHen
+            </strong>
+        </article>
+
+        <article>
+            <small>
+                Đơn hàng
+            </small>
+
+            <strong>
+                @ViewBag.DonHang
+            </strong>
+        </article>
+    </div>
+}
+else
+{
+    <div class="stat-grid">
+        <article>
+            <small>
+                Lịch chăm sóc
+            </small>
+
+            <strong>
+                @ViewBag.LichHen
+            </strong>
+        </article>
+
+        <article>
+            <small>
+                Đơn hàng
+            </small>
+
+            <strong>
+                @ViewBag.DonHang
+            </strong>
+        </article>
+
+        <article>
+            <small>
+                Tổng sản phẩm trong kho
+            </small>
+
+            <strong>
+                @ViewBag.TonKho
+            </strong>
+        </article>
+
+        <article>
+            <small>
+                Sản phẩm sắp hết
+            </small>
+
+            <strong>
+                @sanPhamSapHet.Count
+            </strong>
+        </article>
+    </div>
+}
+
+<div class="admin-dashboard-grid">
+    <section class="white-panel">
+        <div class="section-title small">
+            <h2>
+                Sản phẩm sắp hết hàng
+            </h2>
+
+            <a asp-controller="Kho"
+               asp-action="Index">
+                Xem kho →
+            </a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th>Tồn kho</th>
+                    <th>Tối thiểu</th>
+                    <th>Trạng thái</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in sanPhamSapHet)
+                {
+                    <tr>
+                        <td>
+                            @item.TenSanPham
+                        </td>
+
+                        <td>
+                            @item.SoLuongTon
+                        </td>
+
+                        <td>
+                            @item.TonToiThieu
+                        </td>
+
+                        <td>
+                            <span class="status-label warning">
+                                Sắp hết
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+
+    <section class="white-panel">
+        <h2>
+            Thông tin tồn kho
+        </h2>
+
+        <div class="info-grid compact-info">
+            <article>
+                <small>
+                    Tổng sản phẩm trong kho
+                </small>
+
+                <strong>
+                    @ViewBag.TonKho
+                </strong>
+            </article>
+
+            <article>
+                <small>
+                    Sản phẩm sắp hết
+                </small>
+
+                <strong>
+                    @sanPhamSapHet.Count
+                </strong>
+            </article>
+        </div>
+    </section>
+</div>
+
+<section class="white-panel">
+    <div class="section-title small">
+        <h2>
+            Quản lý dịch vụ nhanh
+        </h2>
+
+        <a class="btn small primary"
+           asp-controller="QuanLyDichVu"
+           asp-action="Them">
+            + Thêm dịch vụ
+        </a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Tên dịch vụ</th>
+                <th>Giá từ</th>
+                <th>Thời gian</th>
+                <th>Trạng thái</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in dichVus)
+            {
+                <tr>
+                    <td>
+                        @item.TenDichVu
+                    </td>
+
+                    <td>
+                        @item.GiaDuoi5Kg.ToString("N0") đ
+                    </td>
+
+                    <td>
+                        @item.ThoiLuongPhut phút
+                    </td>
+
+                    <td>
+                        <span class="status-label">
+                            @(item.HoatDong ? "Đang hoạt động" : "Ngừng")
+                        </span>
+                    </td>
+
+                    <td>
+                        <a asp-controller="QuanLyDichVu"
+                           asp-action="Sua"
+                           asp-route-id="@item.DichVuId">
+                            Sửa
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>

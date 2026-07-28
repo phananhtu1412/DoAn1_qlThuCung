@@ -1,0 +1,21 @@
+@model DichVu
+
+@{
+    ViewData["Title"] = "Thêm dịch vụ";
+}
+
+<partial name="_AdminNav" />
+
+<section class="form-card">
+    <h1>Thêm dịch vụ</h1>
+
+    <form asp-action="Them" method="post">
+        @Html.AntiForgeryToken()
+
+        <partial name="_Form" model="Model" />
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,157 @@
+@model IEnumerable<TaiKhoan>
+
+@{
+    ViewData["Title"] = "Quản lý tài khoản";
+}
+
+<partial name="_AdminNav" />
+
+<div class="section-title">
+    <div>
+        <span>QUẢN TRỊ</span>
+        <h1>Quản lý tài khoản</h1>
+        <p>Quản lý khách hàng, nhân viên và quản trị viên.</p>
+    </div>
+
+    <a class="btn primary"
+       asp-action="Them">
+        Thêm nhân viên
+    </a>
+</div>
+
+<form class="inline-filter"
+      method="get">
+    <input name="tuKhoa"
+           value="@ViewBag.TuKhoa"
+           placeholder="Tên đăng nhập, họ tên, email hoặc số điện thoại" />
+
+    <select name="vaiTro">
+        <option value="">Tất cả vai trò</option>
+        <option value="1">Khách hàng</option>
+        <option value="2">Nhân viên</option>
+        <option value="4">Quản trị viên</option>
+    </select>
+
+    <button class="btn primary"
+            type="submit">
+        Tìm kiếm
+    </button>
+</form>
+
+<div class="white-panel table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Tên đăng nhập</th>
+                <th>Họ tên</th>
+                <th>Liên hệ</th>
+                <th>Vai trò</th>
+                <th>Ngày tạo</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                string tenVaiTro = item.VaiTro switch
+                {
+                    VaiTro.KhachHang => "Khách hàng",
+                    VaiTro.NhanVien => "Nhân viên",
+                    VaiTro.QuanTriVien => "Quản trị viên",
+                    _ => "Không rõ"
+                };
+
+                <tr>
+                    <td>
+                        <strong>@item.TenDangNhap</strong>
+                    </td>
+
+                    <td>@item.HoTen</td>
+
+                    <td>
+                        <div>@item.Email</div>
+                        <small>@item.SoDienThoai</small>
+                    </td>
+
+                    <td>
+                        <span class="status-label">
+                            @tenVaiTro
+                        </span>
+                    </td>
+
+                    <td>@item.NgayTao.ToString("dd/MM/yyyy")</td>
+
+                    <td>
+                        @(item.HoatDong ? "Hoạt động" : "Đã khóa")
+                    </td>
+
+                    <td>
+                        <div class="account-actions">
+                            <form asp-action="DoiVaiTro"
+                                  method="post">
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@item.TaiKhoanId" />
+
+                                <select name="vaiTro">
+                                    <option value="1"
+                                            selected="@(item.VaiTro == VaiTro.KhachHang)">
+                                        Khách hàng
+                                    </option>
+
+                                    <option value="2"
+                                            selected="@(item.VaiTro == VaiTro.NhanVien)">
+                                        Nhân viên
+                                    </option>
+
+                                    <option value="4"
+                                            selected="@(item.VaiTro == VaiTro.QuanTriVien)">
+                                        Quản trị viên
+                                    </option>
+                                </select>
+
+                                <button class="btn small secondary"
+                                        type="submit">
+                                    Đổi vai trò
+                                </button>
+                            </form>
+
+                            <form asp-action="KhoaMo"
+                                  method="post">
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@item.TaiKhoanId" />
+
+                                <button class="btn small @(item.HoatDong ? "danger" : "primary")"
+                                        type="submit">
+                                    @(item.HoatDong ? "Khóa" : "Mở khóa")
+                                </button>
+                            </form>
+
+                            <form asp-action="DatLaiMatKhau"
+                                  method="post"
+                                  onsubmit="return confirm('Đặt lại mật khẩu về 123456?');">
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@item.TaiKhoanId" />
+
+                                <button class="btn small secondary"
+                                        type="submit">
+                                    Đặt lại mật khẩu
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

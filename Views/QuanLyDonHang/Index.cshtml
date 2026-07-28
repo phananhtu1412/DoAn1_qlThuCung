@@ -1,0 +1,141 @@
+@model IEnumerable<DonHang>
+
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+}
+
+<partial name="_AdminNav" />
+
+<div class="section-title">
+    <div>
+        <span>
+            QUẢN LÝ
+        </span>
+
+        <h1>
+            Quản lý đơn hàng
+        </h1>
+    </div>
+</div>
+
+<div class="filter-tabs">
+    <a asp-action="Index"
+       class="@(ViewBag.TrangThai == null ? "active" : "")">
+        Tất cả
+    </a>
+
+    <a asp-action="Index"
+       asp-route-trangThai="@TrangThaiDon.ChoXacNhan">
+        Chờ xác nhận
+    </a>
+
+    <a asp-action="Index"
+       asp-route-trangThai="@TrangThaiDon.DaXacNhan">
+        Đã xác nhận
+    </a>
+
+    <a asp-action="Index"
+       asp-route-trangThai="@TrangThaiDon.DangGiaoHang">
+        Đang giao
+    </a>
+
+    <a asp-action="Index"
+       asp-route-trangThai="@TrangThaiDon.DaHoanThanh">
+        Hoàn thành
+    </a>
+
+    <a asp-action="Index"
+       asp-route-trangThai="@TrangThaiDon.DaHuy">
+        Đã hủy
+    </a>
+</div>
+
+<form class="inline-filter"
+      method="get">
+
+    <input name="tuKhoa"
+           value="@ViewBag.TuKhoa"
+           placeholder="Tìm mã đơn, tên hoặc số điện thoại" />
+
+    <button class="btn primary"
+            type="submit">
+        Tìm kiếm
+    </button>
+</form>
+
+<div class="white-panel table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Mã đơn</th>
+                <th>Khách hàng</th>
+                <th>Sản phẩm</th>
+                <th>Tổng tiền</th>
+                <th>Thanh toán</th>
+                <th>Trạng thái</th>
+                <th>Ngày đặt</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <strong>
+                            @item.MaDonHang
+                        </strong>
+                    </td>
+
+                    <td>
+                        @item.HoTen
+
+                        <br />
+
+                        <small>
+                            @item.SoDienThoai
+                        </small>
+                    </td>
+
+                    <td>
+                        @string.Join(
+                            ", ",
+                            item.ChiTietDonHangs
+                                .Take(2)
+                                .Select(x => x.SanPham?.TenSanPham)
+                        )
+                    </td>
+
+                    <td>
+                        @item.TongTien.ToString("N0") đ
+                    </td>
+
+                    <td>
+                        <span class="status-label">
+                            @item.TrangThaiThanhToan
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="status-label">
+                            @item.TrangThaiDonHang
+                        </span>
+                    </td>
+
+                    <td>
+                        @item.NgayDat.ToString("dd/MM/yyyy HH:mm")
+                    </td>
+
+                    <td>
+                        <a class="btn small primary"
+                           asp-action="ChiTiet"
+                           asp-route-id="@item.DonHangId">
+                            Xem chi tiết
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

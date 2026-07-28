@@ -1,0 +1,266 @@
+@model SanPhamDanhSachViewModel
+
+@{
+    ViewData["Title"] = "Danh sách sản phẩm";
+    int vaiTro = Context.Session.GetInt32("VaiTro") ?? 0;
+}
+
+<div class="breadcrumb">
+    <a asp-controller="Home"
+       asp-action="Index">
+        Trang chủ
+    </a>
+
+    <span>›</span>
+    <span>Danh sách sản phẩm</span>
+</div>
+
+<div class="catalog-page">
+    <aside class="catalog-sidebar">
+        <h2>Danh mục sản phẩm</h2>
+
+        <a class="@(!Model.DanhMucId.HasValue ? "active" : string.Empty)"
+           asp-action="Index"
+           asp-route-tuKhoa="@Model.TuKhoa"
+           asp-route-giaTu="@Model.GiaTu"
+           asp-route-giaDen="@Model.GiaDen"
+           asp-route-sapXep="@Model.SapXep">
+            Tất cả danh mục
+        </a>
+
+        @foreach (var item in Model.DanhMucs)
+        {
+            <a class="@(Model.DanhMucId == item.DanhMucId ? "active" : string.Empty)"
+               asp-action="Index"
+               asp-route-tuKhoa="@Model.TuKhoa"
+               asp-route-danhMucId="@item.DanhMucId"
+               asp-route-giaTu="@Model.GiaTu"
+               asp-route-giaDen="@Model.GiaDen"
+               asp-route-sapXep="@Model.SapXep">
+                @item.TenDanhMuc
+            </a>
+        }
+
+        <h2>Tìm sản phẩm theo giá</h2>
+
+        <a class="@(!Model.GiaTu.HasValue && !Model.GiaDen.HasValue ? "active" : string.Empty)"
+           asp-action="Index"
+           asp-route-tuKhoa="@Model.TuKhoa"
+           asp-route-danhMucId="@Model.DanhMucId"
+           asp-route-sapXep="@Model.SapXep">
+            Tất cả mức giá
+        </a>
+
+        <a asp-action="Index"
+           asp-route-tuKhoa="@Model.TuKhoa"
+           asp-route-danhMucId="@Model.DanhMucId"
+           asp-route-giaTu="0"
+           asp-route-giaDen="50000"
+           asp-route-sapXep="@Model.SapXep">
+            Dưới 50.000 đ
+        </a>
+
+        <a asp-action="Index"
+           asp-route-tuKhoa="@Model.TuKhoa"
+           asp-route-danhMucId="@Model.DanhMucId"
+           asp-route-giaTu="50000"
+           asp-route-giaDen="100000"
+           asp-route-sapXep="@Model.SapXep">
+            50.000 đ – dưới 100.000 đ
+        </a>
+
+        <a asp-action="Index"
+           asp-route-tuKhoa="@Model.TuKhoa"
+           asp-route-danhMucId="@Model.DanhMucId"
+           asp-route-giaTu="100000"
+           asp-route-giaDen="200000"
+           asp-route-sapXep="@Model.SapXep">
+            100.000 đ – dưới 200.000 đ
+        </a>
+
+        <a asp-action="Index"
+           asp-route-tuKhoa="@Model.TuKhoa"
+           asp-route-danhMucId="@Model.DanhMucId"
+           asp-route-giaTu="200000"
+           asp-route-giaDen="300000"
+           asp-route-sapXep="@Model.SapXep">
+            200.000 đ – dưới 300.000 đ
+        </a>
+
+        <a asp-action="Index"
+           asp-route-tuKhoa="@Model.TuKhoa"
+           asp-route-danhMucId="@Model.DanhMucId"
+           asp-route-giaTu="300000"
+           asp-route-giaDen="500000"
+           asp-route-sapXep="@Model.SapXep">
+            300.000 đ – dưới 500.000 đ
+        </a>
+
+        <a asp-action="Index"
+           asp-route-tuKhoa="@Model.TuKhoa"
+           asp-route-danhMucId="@Model.DanhMucId"
+           asp-route-giaTu="500000"
+           asp-route-giaDen="1000000"
+           asp-route-sapXep="@Model.SapXep">
+            500.000 đ – dưới 1.000.000 đ
+        </a>
+
+        <a asp-action="Index"
+           asp-route-tuKhoa="@Model.TuKhoa"
+           asp-route-danhMucId="@Model.DanhMucId"
+           asp-route-giaTu="1000000"
+           asp-route-sapXep="@Model.SapXep">
+            Từ 1.000.000 đ
+        </a>
+    </aside>
+
+    <section class="catalog-content">
+        <div class="catalog-head">
+            <div>
+                <h1>Danh sách sản phẩm</h1>
+
+                @if (!string.IsNullOrWhiteSpace(Model.TuKhoa))
+                {
+                    <p>
+                        Tìm thấy @Model.SanPhams.Count sản phẩm cho từ khóa
+                        <strong>“@Model.TuKhoa”</strong>
+                    </p>
+                }
+                else
+                {
+                    <p>Tìm thấy @Model.SanPhams.Count sản phẩm phù hợp</p>
+                }
+            </div>
+
+            <form method="get">
+                <input type="hidden"
+                       name="tuKhoa"
+                       value="@Model.TuKhoa" />
+
+                <input type="hidden"
+                       name="danhMucId"
+                       value="@Model.DanhMucId" />
+
+                <input type="hidden"
+                       name="giaTu"
+                       value="@Model.GiaTu" />
+
+                <input type="hidden"
+                       name="giaDen"
+                       value="@Model.GiaDen" />
+
+                <select name="sapXep"
+                        onchange="this.form.submit()">
+                    <option value=""
+                            selected="@(string.IsNullOrEmpty(Model.SapXep))">
+                        Mới nhất
+                    </option>
+
+                    <option value="gia-tang"
+                            selected="@(Model.SapXep == "gia-tang")">
+                        Giá tăng dần
+                    </option>
+
+                    <option value="gia-giam"
+                            selected="@(Model.SapXep == "gia-giam")">
+                        Giá giảm dần
+                    </option>
+
+                    <option value="ban-chay"
+                            selected="@(Model.SapXep == "ban-chay")">
+                        Bán chạy
+                    </option>
+                </select>
+            </form>
+        </div>
+
+        @if (!Model.SanPhams.Any())
+        {
+            <div class="empty-state">
+                <img src="~/images/empty.svg"
+                     alt="Không có sản phẩm" />
+
+                <h2>Không tìm thấy sản phẩm phù hợp</h2>
+
+                <p>
+                    Thử nhập từ khóa ngắn hơn hoặc bỏ bớt điều kiện lọc.
+                </p>
+
+                <a class="btn primary"
+                   asp-action="Index">
+                    Xem tất cả sản phẩm
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="product-grid">
+                @foreach (var item in Model.SanPhams)
+                {
+                    int daBan = Model.SoLuongDaBan.TryGetValue(
+                        item.SanPhamId,
+                        out int value
+                    )
+                        ? value
+                        : 0;
+
+                    <article class="product-card">
+                        <a asp-action="ChiTiet"
+                           asp-route-id="@item.SanPhamId">
+                            <partial name="_ProductImage"
+                                     model="item.HinhAnh ?? string.Empty" />
+                        </a>
+
+                        <small>@item.DanhMuc?.TenDanhMuc</small>
+                        <h3>@item.TenSanPham</h3>
+
+                        <div class="rating-line">
+                            <span>@daBan đã bán</span>
+                        </div>
+
+                        <strong class="price">
+                            @item.Gia.ToString("N0") đ
+                        </strong>
+
+                        <div class="button-row compact">
+                            <a class="btn secondary"
+                               asp-action="ChiTiet"
+                               asp-route-id="@item.SanPhamId">
+                                Chi tiết
+                            </a>
+
+                            @if (vaiTro == 0 || vaiTro == VaiTro.KhachHang)
+                            {
+                                <form asp-controller="GioHang"
+                                      asp-action="Them"
+                                      method="post">
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="sanPhamId"
+                                           value="@item.SanPhamId" />
+
+                                    @if (item.SoLuongTon > 0)
+                                    {
+                                        <button class="btn primary"
+                                                type="submit">
+                                            Thêm giỏ
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <button class="btn secondary"
+                                                type="button"
+                                                disabled>
+                                            Hết hàng
+                                        </button>
+                                    }
+                                </form>
+                            }
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </section>
+</div>

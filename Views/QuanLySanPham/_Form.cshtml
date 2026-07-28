@@ -1,0 +1,147 @@
+@model SanPhamFormViewModel
+
+<div asp-validation-summary="ModelOnly"
+     class="validation-summary">
+</div>
+
+<input asp-for="SanPhamId"
+       type="hidden" />
+
+<div class="form-grid">
+    <div class="field">
+        <label asp-for="MaSanPham"></label>
+
+        <input asp-for="MaSanPham" />
+
+        <span asp-validation-for="MaSanPham"></span>
+    </div>
+
+    <div class="field">
+        <label asp-for="TenSanPham"></label>
+
+        <input asp-for="TenSanPham" />
+
+        <span asp-validation-for="TenSanPham"></span>
+    </div>
+</div>
+
+<div class="field">
+    <label asp-for="DanhMucId"></label>
+
+    <select asp-for="DanhMucId"
+            asp-items="ViewBag.DanhMucId">
+        <option value="">
+            -- Chọn danh mục --
+        </option>
+    </select>
+
+    <span asp-validation-for="DanhMucId"></span>
+</div>
+
+<div class="field">
+    <label asp-for="MoTa"></label>
+
+    <textarea asp-for="MoTa"
+              rows="3"></textarea>
+</div>
+
+<div class="field">
+    <label asp-for="MoTaChiTiet"></label>
+
+    <textarea asp-for="MoTaChiTiet"
+              rows="6"></textarea>
+</div>
+
+<div class="form-grid">
+    <div class="field">
+        <label asp-for="Gia"></label>
+
+        <input asp-for="Gia"
+               type="number" />
+
+        <span asp-validation-for="Gia"></span>
+    </div>
+
+    <div class="field">
+        <label asp-for="GiaCu"></label>
+
+        <input asp-for="GiaCu"
+               type="number" />
+
+        <span asp-validation-for="GiaCu"></span>
+    </div>
+
+    <div class="field">
+        <label asp-for="SoLuongTon"></label>
+
+        <input asp-for="SoLuongTon"
+               type="number" />
+
+        <span asp-validation-for="SoLuongTon"></span>
+    </div>
+
+    <div class="field">
+        <label asp-for="TonToiThieu"></label>
+
+        <input asp-for="TonToiThieu"
+               type="number" />
+
+        <span asp-validation-for="TonToiThieu"></span>
+    </div>
+</div>
+
+<div class="field">
+    <label asp-for="TepAnhs"></label>
+
+    <input asp-for="TepAnhs"
+           type="file"
+           multiple
+           accept=".jpg,.jpeg,.png,.webp" />
+
+    <small>
+        Có thể chọn nhiều ảnh cùng lúc. Tải bao nhiêu ảnh thì trang chi tiết sẽ hiển thị bấy nhiêu ảnh thu nhỏ, tối đa 8 ảnh.
+    </small>
+
+    <span asp-validation-for="TepAnhs"></span>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.HinhAnhHienTai))
+{
+    string[] anhHienTai = Model.HinhAnhHienTai.Split(
+        '|',
+        StringSplitOptions.RemoveEmptyEntries |
+        StringSplitOptions.TrimEntries
+    );
+
+    <div class="current-gallery">
+        @foreach (string anh in anhHienTai)
+        {
+            <img src="@anh"
+                 alt="Ảnh sản phẩm hiện tại" />
+        }
+    </div>
+}
+
+<div class="check-grid">
+    <label>
+        <input asp-for="NoiBat" />
+        Sản phẩm nổi bật
+    </label>
+
+    <label>
+        <input asp-for="DangKinhDoanh" />
+        Đang kinh doanh
+    </label>
+</div>
+
+<div class="button-row">
+    <button class="btn primary"
+            type="submit">
+        Lưu sản phẩm
+    </button>
+
+    <a class="btn secondary"
+       asp-action="Index">
+        Hủy
+    </a>
+</div>

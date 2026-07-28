@@ -1,0 +1,108 @@
+@model IEnumerable<LichHen>
+
+@{
+    ViewData["Title"] = "Lịch chăm sóc";
+}
+
+<div class="section-title">
+    <div>
+        <span>
+            DỊCH VỤ CỦA BẠN
+        </span>
+
+        <h1>
+            Lịch chăm sóc thú cưng
+        </h1>
+    </div>
+
+    <a class="btn primary"
+       asp-action="DatLich">
+        + Đặt lịch mới
+    </a>
+</div>
+
+<div class="booking-list">
+    @if (!Model.Any())
+    {
+        <div class="empty-state white-panel">
+            Bạn chưa có lịch chăm sóc nào.
+        </div>
+    }
+
+    @foreach (var item in Model)
+    {
+        <article class="booking-card">
+            <div>
+                <small>
+                    @item.MaLichHen
+                </small>
+
+                <h3>
+                    @item.ThuCung?.TenThuCung
+                </h3>
+
+                <p>
+                    @string.Join(", ", item.ChiTietLichHens.Select(x => x.DichVu?.TenDichVu))
+                </p>
+            </div>
+
+            <div>
+                <small>
+                    Thời gian
+                </small>
+
+                <strong>
+                    @item.ThoiGianHen.ToString("dd/MM/yyyy HH:mm")
+                </strong>
+
+                <p>
+                    Nhân viên phụ trách:
+                    @(item.NhanVienPhuTrach?.HoTen ?? "Chưa phân công")
+                </p>
+            </div>
+
+            <div>
+                <span class="status-label">
+                    @item.TrangThai
+                </span>
+
+                @if (!string.IsNullOrWhiteSpace(item.KetQuaChamSoc))
+                {
+                    <p>
+                        Kết quả: @item.KetQuaChamSoc
+                    </p>
+                }
+
+                <div class="button-row compact">
+                    @if (item.TrangThai == TrangThaiLichHen.ChoXacNhan)
+                    {
+                        <form asp-action="Huy"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden"
+                                   name="id"
+                                   value="@item.LichHenId" />
+
+                            <button class="btn small danger"
+                                    type="submit">
+                                Hủy lịch
+                            </button>
+                        </form>
+                    }
+
+                    @if (item.HoaDonDichVu != null)
+                    {
+                        <a class="btn small secondary"
+                           asp-controller="HoaDonDichVu"
+                           asp-action="ChiTiet"
+                           asp-route-id="@item.HoaDonDichVu.HoaDonDichVuId">
+                            Xem hóa đơn
+                        </a>
+                    }
+                </div>
+            </div>
+        </article>
+    }
+</div>

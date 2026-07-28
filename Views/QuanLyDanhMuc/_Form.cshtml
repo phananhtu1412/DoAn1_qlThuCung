@@ -1,0 +1,37 @@
+@model DanhMuc
+
+<div asp-validation-summary="ModelOnly"
+     class="validation-summary">
+</div>
+
+<input asp-for="DanhMucId"
+       type="hidden" />
+
+<div class="field">
+    <label asp-for="TenDanhMuc">Tên danh mục</label>
+    <input asp-for="TenDanhMuc" />
+    <span asp-validation-for="TenDanhMuc"></span>
+</div>
+
+<div class="field">
+    <label asp-for="MoTa">Mô tả</label>
+    <textarea asp-for="MoTa"
+              rows="5"></textarea>
+</div>
+
+<label class="checkbox-line">
+    <input asp-for="HienThi" />
+    Đang hiển thị
+</label>
+
+<div class="button-row">
+    <button class="btn primary"
+            type="submit">
+        Lưu danh mục
+    </button>
+
+    <a class="btn secondary"
+       asp-action="Index">
+        Hủy
+    </a>
+</div>

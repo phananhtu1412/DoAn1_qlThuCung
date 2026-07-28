@@ -1,0 +1,68 @@
+@model IEnumerable<DichVu>
+
+@{
+    ViewData["Title"] = "Dịch vụ";
+}
+
+<div class="page-heading centered">
+    <span class="eyebrow">
+        DỊCH VỤ CHĂM SÓC
+    </span>
+
+    <h1>
+        Dịch vụ dành cho thú cưng
+    </h1>
+
+    <p>
+        Tắm sấy, cắt tỉa, vệ sinh và spa chăm sóc lông với quy trình rõ ràng.
+    </p>
+</div>
+
+<div class="service-list">
+    @foreach (var item in Model)
+    {
+        <article class="service-list-card">
+            <img src="@(item.HinhAnh ?? "/images/service-default.svg")"
+                 alt="@item.TenDichVu" />
+
+            <div>
+                <span class="service-code">
+                    @item.MaDichVu
+                </span>
+
+                <h2>
+                    @item.TenDichVu
+                </h2>
+
+                <p>
+                    @item.MoTa
+                </p>
+
+                <div class="service-meta">
+                    <span>
+                        ⏱ @item.ThoiLuongPhut phút
+                    </span>
+
+                    <strong>
+                        Từ @item.GiaDuoi5Kg.ToString("N0") đ
+                    </strong>
+                </div>
+
+                <div class="button-row">
+                    <a class="btn secondary"
+                       asp-action="ChiTiet"
+                       asp-route-id="@item.DichVuId">
+                        Xem chi tiết
+                    </a>
+
+                    <a class="btn primary"
+                       asp-controller="LichHen"
+                       asp-action="DatLich"
+                       asp-route-dichVuId="@item.DichVuId">
+                        Đặt lịch
+                    </a>
+                </div>
+            </div>
+        </article>
+    }
+</div>

@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Có lỗi xảy ra";
+}
+
+<div class="empty-state">
+    <img src="~/images/error.svg"
+         alt="Lỗi" />
+
+    <h1>
+        Đã xảy ra lỗi trong quá trình xử lý
+    </h1>
+
+    <p>
+        Vui lòng quay lại trang trước hoặc thử lại sau.
+    </p>
+
+    <a class="btn primary"
+       asp-controller="Home"
+       asp-action="Index">
+        Về trang chủ
+    </a>
+</div>

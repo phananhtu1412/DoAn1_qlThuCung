@@ -1,0 +1,185 @@
+@model IEnumerable<ThuCung>
+
+@{
+    ViewData["Title"] = "Thú cưng của tôi";
+}
+
+<div class="section-title">
+
+    <div>
+
+        <span>
+            HỒ SƠ THÚ CƯNG
+        </span>
+
+        <h1>
+            Thú cưng của tôi
+        </h1>
+
+        <p>
+            Quản lý thông tin và ghi chú chăm sóc của thú cưng.
+        </p>
+
+    </div>
+
+    <a class="btn primary"
+       asp-action="Them">
+        + Thêm thú cưng
+    </a>
+
+</div>
+
+<div class="filter-tabs">
+
+    <a asp-action="Index"
+       class="@(ViewBag.TrangThai == null ? "active" : "")">
+        Tất cả
+    </a>
+
+    <a asp-action="Index"
+       asp-route-trangThai="dang-theo-doi">
+        Đang theo dõi
+    </a>
+
+    <a asp-action="Index"
+       asp-route-trangThai="da-luu-tru">
+        Đã lưu trữ
+    </a>
+
+</div>
+
+<div class="pet-list">
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+
+            <img src="~/images/pet-default.svg"
+                 alt="Chưa có thú cưng" />
+
+            <h2>
+                Bạn chưa có hồ sơ thú cưng
+            </h2>
+
+            <a class="btn primary"
+               asp-action="Them">
+                Thêm thú cưng đầu tiên
+            </a>
+
+        </div>
+    }
+
+    @foreach (var item in Model)
+    {
+        int tuoi = item.NgaySinh.HasValue
+            ? DateTime.Today.Year - item.NgaySinh.Value.Year
+            : 0;
+
+        <article class="pet-list-card">
+
+            <img src="@(item.HinhAnh ?? "/images/pet-default.svg")"
+                 alt="@item.TenThuCung" />
+
+            <div class="pet-main">
+
+                <div class="pet-title">
+
+                    <h2>
+                        @item.TenThuCung
+                    </h2>
+
+                    <span class="status-chip">
+                        @(item.DangTheoDoi
+                            ? "Đang theo dõi"
+                            : "Đã lưu trữ")
+                    </span>
+
+                </div>
+
+                <div class="pet-facts">
+
+                    <span>
+                        <small>Loài</small>
+                        @item.Loai
+                    </span>
+
+                    <span>
+                        <small>Giống</small>
+                        @(item.Giong ?? "Chưa cập nhật")
+                    </span>
+
+                    <span>
+                        <small>Tuổi</small>
+                        @tuoi tuổi
+                    </span>
+
+                    <span>
+                        <small>Giới tính</small>
+                        @(item.GioiTinh ?? "Chưa cập nhật")
+                    </span>
+
+                    <span>
+                        <small>Cân nặng</small>
+                        @(item.CanNang?.ToString("0.0") ?? "-") kg
+                    </span>
+
+                    <span>
+                        <small>Ghi chú chăm sóc</small>
+                        @(item.GhiChu ?? "Chưa có ghi chú chăm sóc")
+                    </span>
+
+                </div>
+
+                <p>
+                    @item.GhiChu
+                </p>
+
+            </div>
+
+            <div class="pet-actions">
+
+                <a class="btn secondary"
+                   asp-action="HoSo"
+                   asp-route-id="@item.ThuCungId">
+                    Xem hồ sơ
+                </a>
+
+                <a class="btn secondary"
+                   asp-action="Sua"
+                   asp-route-id="@item.ThuCungId">
+                    Sửa
+                </a>
+
+                <a class="btn primary"
+                   asp-controller="LichHen"
+                   asp-action="DatLich"
+                   asp-route-thuCungId="@item.ThuCungId">
+                    Đặt lịch chăm sóc
+                </a>
+
+                @if (item.DangTheoDoi)
+                {
+                    <form asp-action="Xoa"
+                          method="post"
+                          onsubmit="return confirm('Bạn có chắc chắn muốn xóa thú cưng khỏi danh sách theo dõi không?');">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="id"
+                               value="@item.ThuCungId" />
+
+                        <button class="btn danger"
+                                type="submit">
+                            Xóa
+                        </button>
+
+                    </form>
+                }
+
+            </div>
+
+        </article>
+    }
+
+</div>

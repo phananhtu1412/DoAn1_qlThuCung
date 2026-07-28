@@ -1,0 +1,313 @@
+@inject IConfiguration Configuration
+
+@{
+    int? taiKhoanId = Context.Session.GetInt32("TaiKhoanId");
+    int vaiTro = Context.Session.GetInt32("VaiTro") ?? 0;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        @ViewData["Title"] - CutePets
+    </title>
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+</head>
+<body>
+    <div class="top-strip">
+        <div>
+            Chào mừng bạn đến với cửa hàng thú cưng CutePets
+        </div>
+
+        <div class="top-strip-links">
+            <span>
+                Email: @Configuration["StoreSettings:Email"]
+            </span>
+
+            @if (taiKhoanId.HasValue)
+            {
+                <a asp-controller="TaiKhoan"
+                   asp-action="HoSo">
+                    Quản lý hồ sơ
+                </a>
+
+                @if (vaiTro == VaiTro.NhanVien ||
+                     vaiTro == VaiTro.QuanTriVien)
+                {
+                    <a asp-controller="QuanTri"
+                       asp-action="Index">
+                        Quản trị
+                    </a>
+                }
+
+                <a asp-controller="TaiKhoan"
+                   asp-action="DangXuat">
+                    Đăng xuất
+                </a>
+            }
+            else
+            {
+                <a asp-controller="TaiKhoan"
+                   asp-action="DangNhap">
+                    Đăng nhập
+                </a>
+
+                <a asp-controller="TaiKhoan"
+                   asp-action="DangKy">
+                    Đăng ký
+                </a>
+            }
+        </div>
+    </div>
+
+    <header class="site-header">
+        <a class="brand"
+           asp-controller="Home"
+           asp-action="Index">
+
+            <img src="~/images/logo.svg"
+                 alt="CutePets" />
+
+            <span>
+                <strong>
+                    CutePets
+                </strong>
+
+                <small>
+                    Yêu thương thú cưng mỗi ngày
+                </small>
+            </span>
+        </a>
+
+        <div class="global-search">
+            <input id="globalSearchInput"
+                   type="search"
+                   autocomplete="off"
+                   placeholder="Tìm kiếm sản phẩm theo tên..." />
+
+            <button id="globalSearchButton"
+                    type="button"
+                    aria-label="Tìm kiếm">
+                ⌕
+            </button>
+
+            <div id="globalSearchSuggestions"
+                 class="search-suggestions">
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <div class="hotline-card">
+                <span>
+                    ☎
+                </span>
+
+                <div>
+                    <small>
+                        Gọi đặt hàng
+                    </small>
+
+                    <strong>
+                        @Configuration["StoreSettings:Hotline"]
+                    </strong>
+                </div>
+            </div>
+
+            @if (!taiKhoanId.HasValue || vaiTro == VaiTro.KhachHang)
+            {
+                <a class="cart-card"
+                   asp-controller="GioHang"
+                   asp-action="Index">
+
+                    <span>
+                        🛒
+                    </span>
+
+                    <div>
+                        <small>
+                            Giỏ hàng
+                        </small>
+
+                        <strong>
+                            Xem sản phẩm
+                        </strong>
+                    </div>
+                </a>
+            }
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <a asp-controller="Home"
+           asp-action="Index">
+            Trang chủ
+        </a>
+
+        <a asp-controller="SanPham"
+           asp-action="Index">
+            Sản phẩm
+        </a>
+
+        <a asp-controller="DichVu"
+           asp-action="Index">
+            Dịch vụ chăm sóc
+        </a>
+
+        @if (taiKhoanId.HasValue && vaiTro == VaiTro.KhachHang)
+        {
+            <a asp-controller="ThuCung"
+               asp-action="Index">
+                Thú cưng của tôi
+            </a>
+
+            <a asp-controller="LichHen"
+               asp-action="DatLich">
+                Đặt lịch
+            </a>
+
+            <a asp-controller="DonHang"
+               asp-action="LichSu">
+                Đơn hàng
+            </a>
+
+            <a asp-controller="HoaDonDichVu"
+               asp-action="LichSu">
+                Hóa đơn dịch vụ
+            </a>
+        }
+
+        <a asp-controller="Home"
+           asp-action="LienHe">
+            Liên hệ
+        </a>
+    </nav>
+
+    <main class="page-shell">
+        @if (TempData["ThanhCong"] != null)
+        {
+            <div class="notice success">
+                @TempData["ThanhCong"]
+            </div>
+        }
+
+        @if (TempData["Loi"] != null)
+        {
+            <div class="notice error">
+                @TempData["Loi"]
+            </div>
+        }
+
+        @RenderBody()
+    </main>
+
+    <section class="store-promises">
+        <article>
+            <span>
+                🚚
+            </span>
+
+            <div>
+                <strong>
+                    Giao hàng toàn quốc
+                </strong>
+
+                <small>
+                    Đóng gói cẩn thận, giao hàng nhanh chóng
+                </small>
+            </div>
+        </article>
+
+        <article>
+            <span>
+                ↻
+            </span>
+
+            <div>
+                <strong>
+                    Tư vấn tận tình
+                </strong>
+
+                <small>
+                    Nhân viên hỗ trợ lựa chọn sản phẩm phù hợp
+                </small>
+            </div>
+        </article>
+
+        <article>
+            <span>
+                ✓
+            </span>
+
+            <div>
+                <strong>
+                    Sản phẩm rõ nguồn gốc
+                </strong>
+
+                <small>
+                    Thông tin sản phẩm minh bạch và dễ kiểm tra
+                </small>
+            </div>
+        </article>
+    </section>
+
+    <footer class="site-footer">
+        <div>
+            <h3>
+                CutePets
+            </h3>
+
+            <p>
+                Website quản lý cửa hàng, sản phẩm và dịch vụ chăm sóc thú cưng.
+            </p>
+        </div>
+
+        <div>
+            <h3>
+                Hỗ trợ
+            </h3>
+
+            <a asp-controller="SanPham"
+               asp-action="Index">
+                Sản phẩm
+            </a>
+
+            <a asp-controller="DichVu"
+               asp-action="Index">
+                Dịch vụ chăm sóc
+            </a>
+
+            <a asp-controller="Home"
+               asp-action="LienHe">
+                Liên hệ
+            </a>
+        </div>
+
+        <div>
+            <h3>
+                Thông tin liên hệ
+            </h3>
+
+            <p>
+                Hotline: @Configuration["StoreSettings:Hotline"]
+            </p>
+
+            <p>
+                Email: @Configuration["StoreSettings:Email"]
+            </p>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js"
+            asp-append-version="true">
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

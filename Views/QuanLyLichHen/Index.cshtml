@@ -1,0 +1,168 @@
+@model IEnumerable<LichHen>
+
+@{
+    ViewData["Title"] = "Quản lý lịch chăm sóc";
+    var nhanViens = ViewBag.NhanViens as List<TaiKhoan> ?? new List<TaiKhoan>();
+}
+
+<partial name="_AdminNav" />
+
+<div class="section-title">
+    <div>
+        <span>
+            DỊCH VỤ
+        </span>
+
+        <h1>
+            Quản lý lịch chăm sóc
+        </h1>
+    </div>
+</div>
+
+<form class="inline-filter"
+      method="get">
+
+    <input name="tuKhoa"
+           value="@ViewBag.TuKhoa"
+           placeholder="Mã lịch, khách hàng hoặc thú cưng" />
+
+    <select name="trangThai">
+        <option value="">
+            Tất cả trạng thái
+        </option>
+
+        <option value="@TrangThaiLichHen.ChoXacNhan">
+            @TrangThaiLichHen.ChoXacNhan
+        </option>
+
+        <option value="@TrangThaiLichHen.DaXacNhan">
+            @TrangThaiLichHen.DaXacNhan
+        </option>
+
+        <option value="@TrangThaiLichHen.DangThucHien">
+            @TrangThaiLichHen.DangThucHien
+        </option>
+
+        <option value="@TrangThaiLichHen.HoanThanh">
+            @TrangThaiLichHen.HoanThanh
+        </option>
+
+        <option value="@TrangThaiLichHen.DaHuy">
+            @TrangThaiLichHen.DaHuy
+        </option>
+    </select>
+
+    <input type="date"
+           name="ngay"
+           value="@(ViewBag.Ngay is DateTime ngay ? ngay.ToString("yyyy-MM-dd") : string.Empty)" />
+
+    <button class="btn primary"
+            type="submit">
+        Lọc
+    </button>
+</form>
+
+<div class="white-panel table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Mã lịch</th>
+                <th>Khách hàng</th>
+                <th>Thú cưng</th>
+                <th>Dịch vụ</th>
+                <th>Thời gian</th>
+                <th>Cập nhật</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @item.MaLichHen
+                    </td>
+
+                    <td>
+                        @item.KhachHang?.HoTen
+                    </td>
+
+                    <td>
+                        @item.ThuCung?.TenThuCung
+                    </td>
+
+                    <td>
+                        @string.Join(", ", item.ChiTietLichHens.Select(x => x.DichVu?.TenDichVu))
+                    </td>
+
+                    <td>
+                        @item.ThoiGianHen.ToString("dd/MM/yyyy HH:mm")
+                    </td>
+
+                    <td>
+                        <form asp-action="CapNhat"
+                              method="post"
+                              class="stacked-update">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden"
+                                   name="id"
+                                   value="@item.LichHenId" />
+
+                            <select name="nhanVienPhuTrachId">
+                                <option value="">
+                                    -- Chọn nhân viên --
+                                </option>
+
+                                @foreach (var nhanVien in nhanViens)
+                                {
+                                    <option value="@nhanVien.TaiKhoanId"
+                                            selected="@(item.NhanVienPhuTrachId == nhanVien.TaiKhoanId)">
+                                        @nhanVien.HoTen
+                                    </option>
+                                }
+                            </select>
+
+                            <select name="trangThai">
+                                <option selected="@(item.TrangThai == TrangThaiLichHen.ChoXacNhan)"
+                                        value="@TrangThaiLichHen.ChoXacNhan">
+                                    @TrangThaiLichHen.ChoXacNhan
+                                </option>
+
+                                <option selected="@(item.TrangThai == TrangThaiLichHen.DaXacNhan)"
+                                        value="@TrangThaiLichHen.DaXacNhan">
+                                    @TrangThaiLichHen.DaXacNhan
+                                </option>
+
+                                <option selected="@(item.TrangThai == TrangThaiLichHen.DangThucHien)"
+                                        value="@TrangThaiLichHen.DangThucHien">
+                                    @TrangThaiLichHen.DangThucHien
+                                </option>
+
+                                <option selected="@(item.TrangThai == TrangThaiLichHen.HoanThanh)"
+                                        value="@TrangThaiLichHen.HoanThanh">
+                                    @TrangThaiLichHen.HoanThanh
+                                </option>
+
+                                <option selected="@(item.TrangThai == TrangThaiLichHen.DaHuy)"
+                                        value="@TrangThaiLichHen.DaHuy">
+                                    @TrangThaiLichHen.DaHuy
+                                </option>
+                            </select>
+
+                            <textarea name="ketQuaChamSoc"
+                                      rows="2"
+                                      placeholder="Kết quả chăm sóc">@item.KetQuaChamSoc</textarea>
+
+                            <button class="btn small primary"
+                                    type="submit">
+                                Lưu
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

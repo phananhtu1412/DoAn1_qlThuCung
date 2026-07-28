@@ -1,0 +1,200 @@
+@{
+    ViewData["Title"] = "Trang chủ";
+
+    var danhMucs = ViewBag.DanhMucs as List<DanhMuc>
+                   ?? new List<DanhMuc>();
+
+    var dichVus = ViewBag.DichVuNoiBat as List<DichVu>
+                  ?? new List<DichVu>();
+
+    var sanPhams = ViewBag.SanPhamNoiBat as List<SanPham>
+                   ?? new List<SanPham>();
+
+    int vaiTro = Context.Session.GetInt32("VaiTro") ?? 0;
+}
+
+<div class="home-top">
+    <aside class="category-menu">
+        <h2>☰ Danh mục sản phẩm</h2>
+
+        @foreach (var item in danhMucs)
+        {
+            <a asp-controller="SanPham"
+               asp-action="Index"
+               asp-route-danhMucId="@item.DanhMucId">
+                <span>🐾</span>
+                @item.TenDanhMuc
+                <b>›</b>
+            </a>
+        }
+    </aside>
+
+    <section class="hero-banner">
+        <div class="hero-copy">
+            <span class="eyebrow">
+                CỬA HÀNG VÀ DỊCH VỤ CHĂM SÓC THÚ CƯNG
+            </span>
+
+            <h1>
+                Mua sắm và chăm sóc thú cưng thuận tiện hơn
+            </h1>
+
+            <p>
+                Cung cấp sản phẩm cần thiết và các dịch vụ tắm, cắt tỉa,
+                vệ sinh, spa chăm sóc lông cho thú cưng.
+            </p>
+
+            <div class="button-row">
+                <a class="btn primary"
+                   asp-controller="SanPham"
+                   asp-action="Index">
+                    Mua sắm ngay
+                </a>
+
+                <a class="btn secondary"
+                   asp-controller="LichHen"
+                   asp-action="DatLich">
+                    Đặt lịch chăm sóc
+                </a>
+            </div>
+        </div>
+
+        <img src="~/images/hero-pets.svg"
+             alt="Chó và mèo" />
+    </section>
+</div>
+
+<section class="content-section">
+    <div class="section-title">
+        <div>
+            <span>DỊCH VỤ</span>
+            <h2>Dịch vụ chăm sóc nổi bật</h2>
+        </div>
+
+        <a asp-controller="DichVu"
+           asp-action="Index">
+            Xem tất cả →
+        </a>
+    </div>
+
+    <div class="service-grid">
+        @foreach (var item in dichVus)
+        {
+            <article class="service-tile">
+                <img src="@(item.HinhAnh ?? "/images/service-default.svg")"
+                     alt="@item.TenDichVu" />
+
+                <div>
+                    <h3>@item.TenDichVu</h3>
+                    <p>@item.MoTa</p>
+                    <strong>
+                        Từ @item.GiaDuoi5Kg.ToString("N0") đ
+                    </strong>
+                </div>
+
+                <a asp-controller="DichVu"
+                   asp-action="ChiTiet"
+                   asp-route-id="@item.DichVuId">
+                    Xem chi tiết
+                </a>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="pet-management-promo">
+    <img src="~/images/pet-profile.svg"
+         alt="Quản lý thú cưng" />
+
+    <div>
+        <span class="eyebrow">HỒ SƠ THÚ CƯNG</span>
+
+        <h2>
+            Quản lý thú cưng và lịch sử chăm sóc ở một nơi
+        </h2>
+
+        <p>
+            Lưu thông tin thú cưng, đặt lịch nhanh và xem lại các lần
+            sử dụng dịch vụ cùng hóa đơn trước đây.
+        </p>
+
+        <a class="btn primary"
+           asp-controller="ThuCung"
+           asp-action="Index">
+            Quản lý thú cưng
+        </a>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="section-title">
+        <div>
+            <span>SẢN PHẨM</span>
+            <h2>Sản phẩm nổi bật</h2>
+        </div>
+
+        <a asp-controller="SanPham"
+           asp-action="Index">
+            Xem tất cả →
+        </a>
+    </div>
+
+    <div class="product-grid">
+        @foreach (var item in sanPhams)
+        {
+            <article class="product-card">
+                <a asp-controller="SanPham"
+                   asp-action="ChiTiet"
+                   asp-route-id="@item.SanPhamId">
+                    <partial name="_ProductImage"
+                             model="item.HinhAnh ?? string.Empty" />
+                </a>
+
+                <small>@item.DanhMuc?.TenDanhMuc</small>
+                <h3>@item.TenSanPham</h3>
+
+                <strong class="price">
+                    @item.Gia.ToString("N0") đ
+                </strong>
+
+                <div class="button-row compact">
+                    <a class="btn secondary"
+                       asp-controller="SanPham"
+                       asp-action="ChiTiet"
+                       asp-route-id="@item.SanPhamId">
+                        Chi tiết
+                    </a>
+
+                    @if (vaiTro == 0 || vaiTro == VaiTro.KhachHang)
+                    {
+                        <form asp-controller="GioHang"
+                              asp-action="Them"
+                              method="post">
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden"
+                                   name="sanPhamId"
+                                   value="@item.SanPhamId" />
+
+                            @if (item.SoLuongTon > 0)
+                            {
+                                <button class="btn primary"
+                                        type="submit">
+                                    Thêm giỏ
+                                </button>
+                            }
+                            else
+                            {
+                                <button class="btn secondary"
+                                        type="button"
+                                        disabled>
+                                    Hết hàng
+                                </button>
+                            }
+                        </form>
+                    }
+                </div>
+            </article>
+        }
+    </div>
+</section>

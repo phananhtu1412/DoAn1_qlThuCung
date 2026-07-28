@@ -1,0 +1,34 @@
+@model SanPhamFormViewModel
+
+@{
+    ViewData["Title"] = "Thêm sản phẩm";
+}
+
+<partial name="_AdminNav" />
+
+<section class="form-card">
+
+    <span class="eyebrow">
+        SẢN PHẨM
+    </span>
+
+    <h1>
+        Thêm sản phẩm
+    </h1>
+
+    <form asp-action="Them"
+          method="post"
+          enctype="multipart/form-data">
+
+        @Html.AntiForgeryToken()
+
+        <partial name="_Form" model="Model" />
+
+    </form>
+
+</section>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

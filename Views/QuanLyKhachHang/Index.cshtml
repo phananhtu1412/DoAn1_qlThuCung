@@ -1,0 +1,78 @@
+@model IEnumerable<TaiKhoan>
+
+@{
+    ViewData["Title"] = "Quản lý khách hàng";
+}
+
+<partial name="_AdminNav" />
+
+<div class="section-title">
+    <div>
+        <span>KHÁCH HÀNG</span>
+        <h1>Quản lý khách hàng</h1>
+        <p>Xem thông tin, lịch sử mua hàng và lịch chăm sóc.</p>
+    </div>
+</div>
+
+<form class="inline-filter"
+      method="get">
+    <input name="tuKhoa"
+           value="@ViewBag.TuKhoa"
+           placeholder="Họ tên, tên đăng nhập, email hoặc số điện thoại" />
+
+    <button class="btn primary"
+            type="submit">
+        Tìm kiếm
+    </button>
+</form>
+
+<div class="white-panel table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Tên đăng nhập</th>
+                <th>Khách hàng</th>
+                <th>Liên hệ</th>
+                <th>Thú cưng</th>
+                <th>Đơn hàng</th>
+                <th>Lịch dịch vụ</th>
+                <th>Trạng thái</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <strong>@item.TenDangNhap</strong>
+                    </td>
+
+                    <td>@item.HoTen</td>
+
+                    <td>
+                        <div>@item.Email</div>
+                        <small>@item.SoDienThoai</small>
+                    </td>
+
+                    <td>@item.ThuCungs.Count</td>
+                    <td>@item.DonHangs.Count</td>
+                    <td>@item.LichHenKhachHangs.Count</td>
+
+                    <td>
+                        @(item.HoatDong ? "Hoạt động" : "Đã khóa")
+                    </td>
+
+                    <td>
+                        <a class="btn small secondary"
+                           asp-action="ChiTiet"
+                           asp-route-id="@item.TaiKhoanId">
+                            Xem chi tiết
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

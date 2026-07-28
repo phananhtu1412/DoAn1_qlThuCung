@@ -1,0 +1,123 @@
+@model DichVu
+
+@{
+    ViewData["Title"] = Model.TenDichVu;
+}
+
+<div class="breadcrumb">
+    <a asp-controller="Home"
+       asp-action="Index">
+        Trang chủ
+    </a>
+
+    <span>
+        ›
+    </span>
+
+    <a asp-action="Index">
+        Dịch vụ
+    </a>
+
+    <span>
+        ›
+    </span>
+
+    <span>
+        @Model.TenDichVu
+    </span>
+</div>
+
+<section class="service-detail-hero">
+    <div>
+        <span class="eyebrow">
+            @Model.MaDichVu
+        </span>
+
+        <h1>
+            @Model.TenDichVu
+        </h1>
+
+        <p>
+            @Model.MoTa
+        </p>
+
+        <a class="btn primary large"
+           asp-controller="LichHen"
+           asp-action="DatLich"
+           asp-route-dichVuId="@Model.DichVuId">
+            Đặt lịch ngay
+        </a>
+    </div>
+
+    <img src="@(Model.HinhAnh ?? "/images/service-default.svg")"
+         alt="@Model.TenDichVu" />
+</section>
+
+<section class="content-section white">
+    <h2>
+        Bảng giá theo cân nặng
+    </h2>
+
+    <div class="price-tier-grid">
+        <article>
+            <small>
+                Dưới 5 kg
+            </small>
+
+            <strong>
+                @Model.GiaDuoi5Kg.ToString("N0") đ
+            </strong>
+        </article>
+
+        <article>
+            <small>
+                Từ 5 đến 10 kg
+            </small>
+
+            <strong>
+                @Model.GiaTu5Den10Kg.ToString("N0") đ
+            </strong>
+        </article>
+
+        <article>
+            <small>
+                Trên 10 kg
+            </small>
+
+            <strong>
+                @Model.GiaTren10Kg.ToString("N0") đ
+            </strong>
+        </article>
+    </div>
+</section>
+
+<div class="two-column-page">
+    <section class="info-card">
+        <h2>
+            Quy trình thực hiện
+        </h2>
+
+        <p class="long-text">
+            @(Model.QuyTrinh ?? "Quy trình đang được cập nhật.")
+        </p>
+    </section>
+
+    <aside class="info-card">
+        <h2>
+            Thông tin chi tiết
+        </h2>
+
+        <p>
+            Thời lượng dự kiến:
+            @Model.ThoiLuongPhut phút.
+        </p>
+
+        <p>
+            Nhân viên kiểm tra tình trạng thú cưng trước khi thực hiện.
+        </p>
+
+        <p>
+            Các dịch vụ phát sinh sẽ được trao đổi và xác nhận trước.
+        </p>
+    </aside>
+</div>

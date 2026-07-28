@@ -1,0 +1,139 @@
+@model DatLichViewModel
+
+@{
+    ViewData["Title"] = "Đặt lịch chăm sóc";
+
+    var dichVus = ViewBag.DichVus as List<DichVu> ?? new();
+}
+
+<div class="booking-page">
+    <section class="form-card">
+        <span class="eyebrow">
+            ĐẶT LỊCH DỊCH VỤ
+        </span>
+
+        <h1>
+            Đặt lịch chăm sóc thú cưng
+        </h1>
+
+        <p>
+            Chọn thú cưng, một hoặc nhiều dịch vụ và khung giờ phù hợp.
+        </p>
+
+        <form asp-action="DatLich"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="validation-summary">
+            </div>
+
+            <div class="field">
+                <label asp-for="ThuCungId"></label>
+
+                <select asp-for="ThuCungId"
+                        asp-items="ViewBag.ThuCungId">
+                    <option value="">
+                        -- Chọn thú cưng --
+                    </option>
+                </select>
+
+                <span asp-validation-for="ThuCungId"></span>
+            </div>
+
+            <div class="field">
+                <label>
+                    Dịch vụ chăm sóc
+                </label>
+
+                <div class="service-checkbox-grid">
+                    @foreach (var dichVu in dichVus)
+                    {
+                        bool daChon = Model.DichVuIds.Contains(dichVu.DichVuId);
+
+                        <label class="service-checkbox-card">
+                            <input type="checkbox"
+                                   name="DichVuIds"
+                                   value="@dichVu.DichVuId"
+                                   checked="@daChon" />
+
+                            <span>
+                                <strong>
+                                    @dichVu.TenDichVu
+                                </strong>
+
+                                <small>
+                                    Từ @dichVu.GiaDuoi5Kg.ToString("N0") đ
+                                </small>
+                            </span>
+                        </label>
+                    }
+                </div>
+
+                <span asp-validation-for="DichVuIds"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="ThoiGianHen"></label>
+
+                <input asp-for="ThoiGianHen"
+                       type="datetime-local" />
+
+                <span asp-validation-for="ThoiGianHen"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="GhiChu"></label>
+
+                <textarea asp-for="GhiChu"
+                          rows="4"
+                          placeholder="Ví dụ: thú cưng sợ tiếng máy sấy, cần chải lông nhẹ..."></textarea>
+
+                <span asp-validation-for="GhiChu"></span>
+            </div>
+
+            <div class="button-row">
+                <button class="btn primary"
+                        type="submit">
+                    Xác nhận đặt lịch
+                </button>
+
+                <a class="btn secondary"
+                   asp-action="Index">
+                    Xem lịch đã đặt
+                </a>
+            </div>
+        </form>
+    </section>
+
+    <aside class="booking-guide">
+        <img src="~/images/service-groom.svg"
+             alt="Dịch vụ chăm sóc" />
+
+        <h2>
+            Quy trình đặt lịch
+        </h2>
+
+        <p>
+            1. Chọn thú cưng và dịch vụ.
+        </p>
+
+        <p>
+            2. Chọn ngày giờ còn phù hợp.
+        </p>
+
+        <p>
+            3. Nhân viên xác nhận và tiếp nhận lịch.
+        </p>
+
+        <p>
+            4. Sau khi hoàn thành, hóa đơn được lưu trong lịch sử của bạn.
+        </p>
+    </aside>
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

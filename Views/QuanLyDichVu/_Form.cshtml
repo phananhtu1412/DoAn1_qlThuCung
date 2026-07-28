@@ -1,0 +1,137 @@
+@model DichVu
+
+<div asp-validation-summary="ModelOnly"
+     class="validation-summary">
+</div>
+
+<input asp-for="DichVuId"
+       type="hidden" />
+
+<div class="form-grid">
+    <div class="field">
+        <label asp-for="MaDichVu">
+            Mã dịch vụ
+        </label>
+
+        <input asp-for="MaDichVu" />
+
+        <span asp-validation-for="MaDichVu">
+        </span>
+    </div>
+
+    <div class="field">
+        <label asp-for="TenDichVu">
+            Tên dịch vụ
+        </label>
+
+        <input asp-for="TenDichVu" />
+
+        <span asp-validation-for="TenDichVu">
+        </span>
+    </div>
+</div>
+
+<div class="field">
+    <label asp-for="MoTa">
+        Mô tả
+    </label>
+
+    <textarea asp-for="MoTa"
+              rows="4"></textarea>
+
+    <span asp-validation-for="MoTa">
+    </span>
+</div>
+
+<div class="field">
+    <label asp-for="QuyTrinh">
+        Quy trình
+    </label>
+
+    <textarea asp-for="QuyTrinh"
+              rows="6"></textarea>
+
+    <span asp-validation-for="QuyTrinh">
+    </span>
+</div>
+
+<div class="form-grid three">
+    <div class="field">
+        <label asp-for="GiaDuoi5Kg">
+            Giá dưới 5kg
+        </label>
+
+        <input asp-for="GiaDuoi5Kg"
+               type="number" />
+
+        <span asp-validation-for="GiaDuoi5Kg">
+        </span>
+    </div>
+
+    <div class="field">
+        <label asp-for="GiaTu5Den10Kg">
+            Giá 5–10kg
+        </label>
+
+        <input asp-for="GiaTu5Den10Kg"
+               type="number" />
+
+        <span asp-validation-for="GiaTu5Den10Kg">
+        </span>
+    </div>
+
+    <div class="field">
+        <label asp-for="GiaTren10Kg">
+            Giá trên 10kg
+        </label>
+
+        <input asp-for="GiaTren10Kg"
+               type="number" />
+
+        <span asp-validation-for="GiaTren10Kg">
+        </span>
+    </div>
+</div>
+
+<div class="form-grid">
+    <div class="field">
+        <label asp-for="ThoiLuongPhut">
+            Thời lượng phút
+        </label>
+
+        <input asp-for="ThoiLuongPhut"
+               type="number" />
+
+        <span asp-validation-for="ThoiLuongPhut">
+        </span>
+    </div>
+
+    <div class="field">
+        <label asp-for="HinhAnh">
+            Đường dẫn ảnh
+        </label>
+
+        <input asp-for="HinhAnh" />
+
+        <span asp-validation-for="HinhAnh">
+        </span>
+    </div>
+</div>
+
+<label class="checkbox-line">
+    <input asp-for="HoatDong" />
+
+    Đang hoạt động
+</label>
+
+<div class="button-row">
+    <button class="btn primary"
+            type="submit">
+        Lưu dịch vụ
+    </button>
+
+    <a class="btn secondary"
+       asp-action="Index">
+        Hủy
+    </a>
+</div>

@@ -1,0 +1,188 @@
+@model DonHang
+
+@{
+    ViewData["Title"] = "Xử lý đơn hàng";
+}
+
+<partial name="_AdminNav" />
+
+<div class="section-title">
+    <div>
+        <span>
+            CHI TIẾT ĐƠN HÀNG
+        </span>
+
+        <h1>
+            @Model.MaDonHang
+        </h1>
+    </div>
+
+    <a class="btn secondary"
+       asp-action="Index">
+        Quay lại
+    </a>
+</div>
+
+<div class="admin-order-detail">
+    <section class="white-panel">
+        <h2>
+            Sản phẩm trong đơn
+        </h2>
+
+        @foreach (var item in Model.ChiTietDonHangs)
+        {
+            <div class="order-product-row">
+                <img src="@(item.SanPham?.HinhAnh ?? "/images/product-default.svg")"
+                     alt="Sản phẩm" />
+
+                <div>
+                    <strong>
+                        @item.SanPham?.TenSanPham
+                    </strong>
+
+                    <small>
+                        @item.DonGia.ToString("N0") đ × @item.SoLuong
+                    </small>
+                </div>
+
+                <b>
+                    @item.ThanhTien.ToString("N0") đ
+                </b>
+            </div>
+        }
+
+        <div class="summary-line">
+            <span>
+                Tạm tính
+            </span>
+
+            <strong>
+                @Model.TamTinh.ToString("N0") đ
+            </strong>
+        </div>
+<div class="summary-line grand">
+            <span>
+                Tổng cộng
+            </span>
+
+            <strong>
+                @Model.TongTien.ToString("N0") đ
+            </strong>
+        </div>
+    </section>
+
+    <aside class="white-panel">
+        <h2>
+            Khách hàng
+        </h2>
+
+        <p>
+            <strong>
+                @Model.HoTen
+            </strong>
+        </p>
+
+        <p>
+            @Model.SoDienThoai
+        </p>
+
+        <p>
+            @Model.Email
+        </p>
+
+        <p>
+            @Model.DiaChiChiTiet,
+            @Model.PhuongXa,
+            @Model.QuanHuyen,
+            @Model.TinhThanh
+        </p>
+
+        <h2>
+            Cập nhật trạng thái
+        </h2>
+
+        <form asp-action="CapNhat"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden"
+                   name="id"
+                   value="@Model.DonHangId" />
+
+            <div class="field">
+                <label>
+                    Trạng thái đơn hàng
+                </label>
+
+                <select name="trangThaiDonHang">
+                    <option selected>
+                        @Model.TrangThaiDonHang
+                    </option>
+
+                    <option>
+                        @TrangThaiDon.ChoXacNhan
+                    </option>
+
+                    <option>
+                        @TrangThaiDon.DaXacNhan
+                    </option>
+
+                    <option>
+                        @TrangThaiDon.DangGiaoHang
+                    </option>
+
+                    <option>
+                        @TrangThaiDon.DaHoanThanh
+                    </option>
+
+                    <option>
+                        @TrangThaiDon.DaHuy
+                    </option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>
+                    Trạng thái thanh toán
+                </label>
+
+                <select name="trangThaiThanhToan">
+                    <option selected>
+                        @Model.TrangThaiThanhToan
+                    </option>
+
+                    <option>
+                        @TrangThaiThanhToan.ChuaThanhToan
+                    </option>
+
+                    <option>
+                        @TrangThaiThanhToan.ChoXacNhanChuyenKhoan
+                    </option>
+
+                    <option>
+                        @TrangThaiThanhToan.DaThanhToan
+                    </option>
+
+                    <option>
+                        @TrangThaiThanhToan.ThanhToanThatBai
+                    </option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>
+                    Mã giao dịch
+                </label>
+
+                <input name="maGiaoDich"
+                       value="@Model.MaGiaoDich" />
+            </div>
+
+            <button class="btn primary full"
+                    type="submit">
+                Lưu cập nhật
+            </button>
+        </form>
+    </aside>
+</div>

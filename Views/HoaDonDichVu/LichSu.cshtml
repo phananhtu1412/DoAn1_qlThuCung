@@ -1,0 +1,81 @@
+@model IEnumerable<HoaDonDichVu>
+
+@{
+    ViewData["Title"] = "Lịch sử hóa đơn dịch vụ";
+}
+
+<div class="section-title">
+    <div>
+        <span>
+            LỊCH SỬ DỊCH VỤ
+        </span>
+
+        <h1>
+            Hóa đơn dịch vụ của tôi
+        </h1>
+    </div>
+</div>
+
+<div class="white-panel table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Mã hóa đơn</th>
+                <th>Ngày tạo</th>
+                <th>Thú cưng</th>
+                <th>Dịch vụ</th>
+                <th>Tổng tiền</th>
+                <th>Thanh toán</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="7">
+                        Bạn chưa có hóa đơn dịch vụ nào.
+                    </td>
+                </tr>
+            }
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @item.MaHoaDon
+                    </td>
+
+                    <td>
+                        @item.NgayTao.ToString("dd/MM/yyyy HH:mm")
+                    </td>
+
+                    <td>
+                        @item.LichHen?.ThuCung?.TenThuCung
+                    </td>
+
+                    <td>
+                        @string.Join(", ", item.ChiTietHoaDonDichVus.Select(x => x.DichVu?.TenDichVu))
+                    </td>
+
+                    <td>
+                        @item.TongTien.ToString("N0") đ
+                    </td>
+
+                    <td>
+                        @item.TrangThai
+                    </td>
+
+                    <td>
+                        <a class="btn small secondary"
+                           asp-action="ChiTiet"
+                           asp-route-id="@item.HoaDonDichVuId">
+                            Xem hóa đơn
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

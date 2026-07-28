@@ -1,0 +1,80 @@
+@model IEnumerable<LienHe>
+
+@{
+    ViewData["Title"] = "Quản lý liên hệ";
+}
+
+<partial name="_AdminNav" />
+
+<div class="section-title">
+    <div>
+        <span>HỖ TRỢ KHÁCH HÀNG</span>
+        <h1>Quản lý liên hệ</h1>
+    </div>
+</div>
+
+<div class="filter-tabs">
+    <a asp-action="Index"
+       class="@(ViewBag.TrangThai == null ? "active" : "")">
+        Tất cả
+    </a>
+    <a asp-action="Index"
+       asp-route-trangThai="Chưa xử lý">
+        Chưa xử lý
+    </a>
+    <a asp-action="Index"
+       asp-route-trangThai="Đang xử lý">
+        Đang xử lý
+    </a>
+    <a asp-action="Index"
+       asp-route-trangThai="Đã phản hồi">
+        Đã phản hồi
+    </a>
+</div>
+
+<form class="inline-filter"
+      method="get">
+    <input name="tuKhoa"
+           value="@ViewBag.TuKhoa"
+           placeholder="Tìm họ tên, email hoặc tiêu đề" />
+    <button class="btn primary"
+            type="submit">
+        Tìm
+    </button>
+</form>
+
+<div class="white-panel table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Khách hàng</th>
+                <th>Email</th>
+                <th>Tiêu đề</th>
+                <th>Ngày gửi</th>
+                <th>Trạng thái</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.HoTen</td>
+                    <td>@item.Email</td>
+                    <td>@item.TieuDe</td>
+                    <td>@item.NgayGui.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        <span class="status-label">@item.TrangThai</span>
+                    </td>
+                    <td>
+                        <a class="btn small secondary"
+                           asp-action="ChiTiet"
+                           asp-route-id="@item.LienHeId">
+                            Xem chi tiết
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

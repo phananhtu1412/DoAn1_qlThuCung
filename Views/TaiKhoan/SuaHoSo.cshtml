@@ -1,0 +1,95 @@
+@model SuaHoSoViewModel
+
+@{
+    ViewData["Title"] = "Thay đổi thông tin";
+}
+
+<section class="form-card narrow">
+
+    <span class="eyebrow">
+        HỒ SƠ CÁ NHÂN
+    </span>
+
+    <h1>
+        Thay đổi thông tin
+    </h1>
+
+    <form asp-action="SuaHoSo"
+          method="post"
+          enctype="multipart/form-data">
+
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly"
+             class="validation-summary">
+        </div>
+
+        <div class="avatar-edit">
+
+            <img src="@(Model.AnhHienTai ?? "/images/avatar.svg")"
+                 alt="Ảnh hiện tại" />
+
+            <div class="field">
+
+                <label asp-for="TepAnh"></label>
+
+                <input asp-for="TepAnh"
+                       accept=".jpg,.jpeg,.png,.webp" />
+
+                <span asp-validation-for="TepAnh"></span>
+
+            </div>
+
+        </div>
+
+        <div class="field">
+
+            <label asp-for="HoTen"></label>
+
+            <input asp-for="HoTen" />
+
+            <span asp-validation-for="HoTen"></span>
+
+        </div>
+
+        <div class="field">
+
+            <label asp-for="SoDienThoai"></label>
+
+            <input asp-for="SoDienThoai" />
+
+            <span asp-validation-for="SoDienThoai"></span>
+
+        </div>
+
+        <div class="field">
+
+            <label asp-for="DiaChi"></label>
+
+            <textarea asp-for="DiaChi"
+                      rows="4"></textarea>
+
+        </div>
+
+        <div class="button-row">
+
+            <button class="btn primary"
+                    type="submit">
+                Lưu thay đổi
+            </button>
+
+            <a class="btn secondary"
+               asp-action="HoSo">
+                Hủy
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}
