@@ -3,12 +3,18 @@
 @{
     int? taiKhoanId = Context.Session.GetInt32("TaiKhoanId");
     int vaiTro = Context.Session.GetInt32("VaiTro") ?? 0;
+
+    // Lấy tên đăng nhập để hiển thị bên cạnh icon người dùng
+    string tenDangNhap =
+        Context.Session.GetString("TenDangNhap")
+        ?? "Tài khoản";
 }
 
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="utf-8" />
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0" />
 
@@ -19,177 +25,304 @@
     <link rel="stylesheet"
           href="~/css/site.css"
           asp-append-version="true" />
+
 </head>
+
 <body>
-    <div class="top-strip">
-        <div>
-            Chào mừng bạn đến với cửa hàng thú cưng CutePets
-        </div>
+    <header class="site-header cute-header">
 
-        <div class="top-strip-links">
-            <span>
-                Email: @Configuration["StoreSettings:Email"]
-            </span>
+        <!-- Phần trên của header -->
+        <div class="header-primary">
 
-            @if (taiKhoanId.HasValue)
-            {
-                <a asp-controller="TaiKhoan"
-                   asp-action="HoSo">
-                    Quản lý hồ sơ
-                </a>
+            <!-- Logo và tên website -->
+            <a class="header-brand"
+               asp-controller="Home"
+               asp-action="Index"
+               aria-label="Về trang chủ CutePets">
 
-                @if (vaiTro == VaiTro.NhanVien ||
-                     vaiTro == VaiTro.QuanTriVien)
-                {
-                    <a asp-controller="QuanTri"
-                       asp-action="Index">
-                        Quản trị
-                    </a>
-                }
+                <img src="~/images/logo.png"
+                     alt="CutePets" />
 
-                <a asp-controller="TaiKhoan"
-                   asp-action="DangXuat">
-                    Đăng xuất
-                </a>
-            }
-            else
-            {
-                <a asp-controller="TaiKhoan"
-                   asp-action="DangNhap">
-                    Đăng nhập
-                </a>
-
-                <a asp-controller="TaiKhoan"
-                   asp-action="DangKy">
-                    Đăng ký
-                </a>
-            }
-        </div>
-    </div>
-
-    <header class="site-header">
-        <a class="brand"
-           asp-controller="Home"
-           asp-action="Index">
-
-            <img src="~/images/logo.svg"
-                 alt="CutePets" />
-
-            <span>
-                <strong>
-                    CutePets
-                </strong>
-
-                <small>
-                    Yêu thương thú cưng mỗi ngày
-                </small>
-            </span>
-        </a>
-
-        <div class="global-search">
-            <input id="globalSearchInput"
-                   type="search"
-                   autocomplete="off"
-                   placeholder="Tìm kiếm sản phẩm theo tên..." />
-
-            <button id="globalSearchButton"
-                    type="button"
-                    aria-label="Tìm kiếm">
-                ⌕
-            </button>
-
-            <div id="globalSearchSuggestions"
-                 class="search-suggestions">
-            </div>
-        </div>
-
-        <div class="header-actions">
-            <div class="hotline-card">
-                <span>
-                    ☎
-                </span>
-
-                <div>
-                    <small>
-                        Gọi đặt hàng
-                    </small>
-
+                <span class="brand-copy">
                     <strong>
-                        @Configuration["StoreSettings:Hotline"]
+                        CutePets
                     </strong>
+
+                    <small>
+                        Thương hiệu hàng đầu
+                        <br />
+                        Vì thú cưng bạn
+                    </small>
+                </span>
+            </a>
+
+            <!-- Thanh tìm kiếm -->
+            <div class="global-search">
+
+                <input id="globalSearchInput"
+                       type="search"
+                       autocomplete="off"
+                       placeholder="Tìm kiếm sản phẩm, dịch vụ..." />
+
+                <button id="globalSearchButton"
+                        type="button"
+                        aria-label="Tìm kiếm">
+
+                    <svg viewBox="0 0 24 24"
+                         aria-hidden="true">
+
+                        <path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" />
+
+                    </svg>
+                </button>
+
+                <div id="globalSearchSuggestions"
+                     class="search-suggestions">
                 </div>
             </div>
 
-            @if (!taiKhoanId.HasValue || vaiTro == VaiTro.KhachHang)
-            {
-                <a class="cart-card"
-                   asp-controller="GioHang"
-                   asp-action="Index">
+            <!-- Khu vực tài khoản -->
+            <div class="header-account">
 
-                    <span>
-                        🛒
+                @if (taiKhoanId.HasValue)
+                {
+                    <!-- Menu tài khoản -->
+                    <details class="account-menu">
+
+                        <summary>
+                            <!-- Icon người dùng -->
+                            <span class="account-avatar"
+                                  aria-hidden="true">
+
+                                <svg viewBox="0 0 24 24">
+                                    <circle cx="12"
+                                            cy="8"
+                                            r="4" />
+
+                                    <path d="M4.5 21c.8-4.2 3.3-6.5 7.5-6.5s6.7 2.3 7.5 6.5" />
+                                </svg>
+                            </span>
+
+                            <!-- Tên đăng nhập -->
+                            <span class="account-name">
+                                @tenDangNhap
+                            </span>
+
+                            <!-- Icon mũi tên xuống -->
+                            <svg class="account-chevron"
+                                 viewBox="0 0 24 24"
+                                 aria-hidden="true">
+
+                                <path d="m6 9 6 6 6-6" />
+                            </svg>
+                        </summary>
+
+                        <!-- Danh sách chức năng thả xuống -->
+                        <div class="account-dropdown">
+
+                            @if (vaiTro == VaiTro.KhachHang)
+                            {
+                                <!-- Khách hàng xem giỏ hàng -->
+                                <a asp-controller="GioHang"
+                                   asp-action="Index">
+
+                                    <svg viewBox="0 0 24 24"
+                                         aria-hidden="true">
+
+                                        <path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 7H6" />
+
+                                        <circle cx="10"
+                                                cy="20"
+                                                r="1" />
+
+                                        <circle cx="18"
+                                                cy="20"
+                                                r="1" />
+                                    </svg>
+
+                                    <span>
+                                        Xem giỏ hàng
+                                    </span>
+                                </a>
+
+                                <!-- Khách hàng quản lý hồ sơ -->
+                                <a asp-controller="TaiKhoan"
+                                   asp-action="HoSo">
+
+                                    <svg viewBox="0 0 24 24"
+                                         aria-hidden="true">
+
+                                        <circle cx="12"
+                                                cy="8"
+                                                r="4" />
+
+                                        <path d="M4.5 21c.8-4.2 3.3-6.5 7.5-6.5s6.7 2.3 7.5 6.5" />
+                                    </svg>
+
+                                    <span>
+                                        Quản lý hồ sơ
+                                    </span>
+                                </a>
+                            }
+                            else if (vaiTro == VaiTro.NhanVien ||
+                                     vaiTro == VaiTro.QuanTriVien)
+                            {
+                                <!-- Nhân viên và quản trị viên quản lý hồ sơ -->
+                                <a asp-controller="TaiKhoan"
+                                   asp-action="HoSo">
+
+                                    <svg viewBox="0 0 24 24"
+                                         aria-hidden="true">
+
+                                        <circle cx="12"
+                                                cy="8"
+                                                r="4" />
+
+                                        <path d="M4.5 21c.8-4.2 3.3-6.5 7.5-6.5s6.7 2.3 7.5 6.5" />
+                                    </svg>
+
+                                    <span>
+                                        Quản lý hồ sơ
+                                    </span>
+                                </a>
+
+                                <!-- Nhân viên và quản trị viên vào trang quản trị -->
+                                <a asp-controller="QuanTri"
+                                   asp-action="Index">
+
+                                    <svg viewBox="0 0 24 24"
+                                         aria-hidden="true">
+
+                                        <path d="M4 20V10m6 10V4m6 16v-7m4 7H2" />
+                                    </svg>
+
+                                    <span>
+                                        Quản trị
+                                    </span>
+                                </a>
+                            }
+                            else
+                            {
+                                <a asp-controller="TaiKhoan"
+                                   asp-action="HoSo">
+
+                                    <svg viewBox="0 0 24 24"
+                                         aria-hidden="true">
+
+                                        <circle cx="12"
+                                                cy="8"
+                                                r="4" />
+
+                                        <path d="M4.5 21c.8-4.2 3.3-6.5 7.5-6.5s6.7 2.3 7.5 6.5" />
+                                    </svg>
+
+                                    <span>
+                                        Quản lý hồ sơ
+                                    </span>
+                                </a>
+                            }
+                        </div>
+                    </details>
+
+                    <!-- Nút đăng xuất -->
+                    <a class="logout-link"
+                       asp-controller="TaiKhoan"
+                       asp-action="DangXuat">
+
+                        <span>
+                            Đăng xuất
+                        </span>
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+
+                            <path d="M14 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-3" />
+
+                            <path d="M10 12h11m-4-4 4 4-4 4" />
+                        </svg>
+                    </a>
+                }
+                else
+                {
+                    <!-- Chưa đăng nhập -->
+                    <span class="account-avatar guest-avatar"
+                          aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12"
+                                    cy="8"
+                                    r="4" />
+
+                            <path d="M4.5 21c.8-4.2 3.3-6.5 7.5-6.5s6.7 2.3 7.5 6.5" />
+                        </svg>
                     </span>
 
-                    <div>
-                        <small>
-                            Giỏ hàng
-                        </small>
+                    <div class="guest-links">
 
-                        <strong>
-                            Xem sản phẩm
-                        </strong>
+                        <a asp-controller="TaiKhoan"
+                           asp-action="DangNhap">
+                            Đăng nhập
+                        </a>
+
+                        <a asp-controller="TaiKhoan"
+                           asp-action="DangKy">
+                            Đăng ký
+                        </a>
                     </div>
+                }
+            </div>
+        </div>
+
+        <!-- Giữ nguyên menu điều hướng chính -->
+        <nav class="main-nav">
+            <a asp-controller="Home"
+               asp-action="Index">
+                Trang chủ
+            </a>
+
+            <a asp-controller="SanPham"
+               asp-action="Index">
+                Sản phẩm
+            </a>
+
+            <a asp-controller="DichVu"
+               asp-action="Index">
+                Dịch vụ chăm sóc
+            </a>
+
+            @if (taiKhoanId.HasValue && vaiTro == VaiTro.KhachHang)
+            {
+                <a asp-controller="ThuCung"
+                   asp-action="Index">
+                    Thú cưng của tôi
+                </a>
+
+                <a asp-controller="LichHen"
+                   asp-action="DatLich">
+                    Đặt lịch
+                </a>
+
+                <a asp-controller="DonHang"
+                   asp-action="LichSu">
+                    Đơn hàng
+                </a>
+
+                <a asp-controller="HoaDonDichVu"
+                   asp-action="LichSu">
+                    Hóa đơn dịch vụ
                 </a>
             }
-        </div>
+
+            <a asp-controller="Home"
+               asp-action="LienHe">
+                Liên hệ
+            </a>
+        </nav>
     </header>
 
-    <nav class="main-nav">
-        <a asp-controller="Home"
-           asp-action="Index">
-            Trang chủ
-        </a>
-
-        <a asp-controller="SanPham"
-           asp-action="Index">
-            Sản phẩm
-        </a>
-
-        <a asp-controller="DichVu"
-           asp-action="Index">
-            Dịch vụ chăm sóc
-        </a>
-
-        @if (taiKhoanId.HasValue && vaiTro == VaiTro.KhachHang)
-        {
-            <a asp-controller="ThuCung"
-               asp-action="Index">
-                Thú cưng của tôi
-            </a>
-
-            <a asp-controller="LichHen"
-               asp-action="DatLich">
-                Đặt lịch
-            </a>
-
-            <a asp-controller="DonHang"
-               asp-action="LichSu">
-                Đơn hàng
-            </a>
-
-            <a asp-controller="HoaDonDichVu"
-               asp-action="LichSu">
-                Hóa đơn dịch vụ
-            </a>
-        }
-
-        <a asp-controller="Home"
-           asp-action="LienHe">
-            Liên hệ
-        </a>
-    </nav>
-
+    <!-- Nội dung chính -->
     <main class="page-shell">
+
         @if (TempData["ThanhCong"] != null)
         {
             <div class="notice success">
@@ -207,6 +340,7 @@
         @RenderBody()
     </main>
 
+    <!-- Cam kết của cửa hàng -->
     <section class="store-promises">
         <article>
             <span>
@@ -257,6 +391,7 @@
         </article>
     </section>
 
+    <!-- Footer -->
     <footer class="site-footer">
         <div>
             <h3>
