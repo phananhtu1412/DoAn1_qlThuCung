@@ -15,6 +15,7 @@
 
     <p>
         Mã đơn hàng của bạn là
+
         <strong>
             @Model.MaDonHang
         </strong>
@@ -40,36 +41,37 @@
                 @Model.PhuongThucThanhToan
             </strong>
         </article>
+
+        <article>
+            <small>
+                Trạng thái thanh toán
+            </small>
+
+            <strong>
+                @Model.TrangThaiThanhToan
+            </strong>
+        </article>
     </div>
 
-    @if (Model.PhuongThucThanhToan == PhuongThucThanhToan.ChuyenKhoan)
+    @if (Model.PhuongThucThanhToan ==
+         PhuongThucThanhToan.ChuyenKhoan)
     {
-        <div class="bank-transfer-box centered">
-            <h2>
-                Quét QR để thanh toán
-            </h2>
-
-            <img class="payment-qr"
-                 src="@ViewBag.QrUrl"
-                 alt="Mã QR thanh toán đơn @Model.MaDonHang" />
+        <div class="payment-success-note">
+            <strong>
+                Đơn hàng chuyển khoản đã được tạo.
+            </strong>
 
             <p>
-                Khi quét, ứng dụng ngân hàng sẽ tự điền:
+                Cửa hàng sẽ kiểm tra giao dịch và xác nhận thanh toán.
             </p>
-
-            <p>
-                Số tiền:
-                <strong>
-                    @Model.TongTien.ToString("N0") đ
-                </strong>
-            </p>
-
-            <p>
-                Nội dung:
-                <strong>
-                    @Model.MaDonHang
-                </strong>
-            </p>
+        </div>
+    }
+    else
+    {
+        <div class="payment-success-note">
+            <strong>
+                Bạn sẽ thanh toán khi nhận hàng.
+            </strong>
         </div>
     }
 

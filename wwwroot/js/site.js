@@ -127,13 +127,20 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     const bankBox = document.getElementById("bankTransferBox");
-    const paymentRadios = document.querySelectorAll('input[name="PhuongThucThanhToan"]');
+    const paymentCod = document.getElementById("paymentCod");
+    const paymentQr = document.getElementById("paymentQr");
+
     function toggleBankBox() {
-        if (!bankBox) return;
-        const selected = document.querySelector('input[name="PhuongThucThanhToan"]:checked');
-        bankBox.hidden = !selected || selected.value !== "Chuyển khoản ngân hàng";
+        if (!bankBox || !paymentQr) {
+            return;
+        }
+
+        bankBox.hidden = !paymentQr.checked;
     }
-    paymentRadios.forEach(x => x.addEventListener("change", toggleBankBox));
+
+    paymentCod?.addEventListener("change", toggleBankBox);
+    paymentQr?.addEventListener("change", toggleBankBox);
+
     toggleBankBox();
 
     const petFile = document.querySelector('input[name="TepAnh"]');

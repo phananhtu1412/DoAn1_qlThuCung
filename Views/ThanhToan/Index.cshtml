@@ -96,20 +96,38 @@
                 <label asp-for="PhuongThucThanhToan"></label>
 
                 <div class="payment-options">
-                    <label>
+                    <label class="radio-card">
                         <input asp-for="PhuongThucThanhToan"
                                type="radio"
+                               id="paymentCod"
                                value="@PhuongThucThanhToan.KhiNhanHang" />
 
-                        Thanh toán khi nhận hàng
+                        <span>
+                            <strong>
+                                Thanh toán khi nhận hàng
+                            </strong>
+
+                            <small>
+                                Thanh toán trực tiếp khi nhận sản phẩm.
+                            </small>
+                        </span>
                     </label>
 
-                    <label>
+                    <label class="radio-card">
                         <input asp-for="PhuongThucThanhToan"
                                type="radio"
+                               id="paymentQr"
                                value="@PhuongThucThanhToan.ChuyenKhoan" />
 
-                        Chuyển khoản bằng mã QR
+                        <span>
+                            <strong>
+                                Chuyển khoản bằng mã QR
+                            </strong>
+
+                            <small>
+                                Quét mã QR bằng ứng dụng ngân hàng.
+                            </small>
+                        </span>
                     </label>
                 </div>
 
@@ -150,14 +168,14 @@
                 </p>
 
                 <p>
-                    Số tiền tự điền khi quét:
+                    Số tiền:
                     <strong>
                         @Model.TongTien.ToString("N0") đ
                     </strong>
                 </p>
 
                 <small>
-                    Sau khi tạo đơn, trang đặt hàng thành công sẽ hiển thị mã QR có đúng mã đơn hàng.
+                    Vui lòng chuyển khoản trước khi bấm xác nhận đặt hàng.
                 </small>
             </div>
 
