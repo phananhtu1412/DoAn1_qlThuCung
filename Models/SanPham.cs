@@ -8,6 +8,7 @@ namespace DoAn1_QLThuCung.Models
         [Key]
         public int SanPhamId { get; set; }
 
+
         [Required(ErrorMessage = "Vui lòng nhập mã sản phẩm.")]
         [StringLength(30)]
         public string MaSanPham { get; set; } = string.Empty;
@@ -38,6 +39,7 @@ namespace DoAn1_QLThuCung.Models
         public string? HinhAnh { get; set; }
 
         [NotMapped]
+
         public List<string> DanhSachHinhAnh
         {
             get
