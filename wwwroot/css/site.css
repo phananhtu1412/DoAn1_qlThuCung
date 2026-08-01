@@ -1112,6 +1112,10 @@ th {
     background: #f0f7ff;
 }
 
+.bank-transfer-box[hidden] {
+    display: none !important;
+}
+
 .qr-box {
     display: flex;
     align-items: center;
@@ -1132,10 +1136,24 @@ th {
     box-shadow: var(--shadow);
 }
 
-    .success-page img {
-        max-height: 220px;
-        margin: auto;
-    }
+.payment-success-note {
+    margin: 22px 0;
+    padding: 18px;
+    border: 1px solid #dbe7f4;
+    border-radius: 12px;
+    background: #f0f7ff;
+    text-align: center;
+}
+
+.payment-success-note p {
+   margin: 6px 0 0;
+   color: var(--muted);
+}
+
+.success-page img {
+    max-height: 220px;
+    margin: auto;
+}
 
 .success-info {
     display: grid;
@@ -2165,7 +2183,7 @@ th {
     padding: 14px 32px;
     color: #ffffff;
     background: radial-gradient( circle at 95% 12%, rgba(255, 255, 255, 0.08) 0 3px, transparent 4px ), 
-        linear-gradient( 135deg, #075d59 0%, #04524f 58%, #064946 100% );
+        linear-gradient( 135deg, #ff7eb3 0%,#f95d9b 55%,#e84393 100% );
     border-radius: 0;
 }
 
@@ -2548,13 +2566,12 @@ th {
     padding: 0 22px;
     border: none;
     border-radius: 0;
-    background: linear-gradient( 180deg, #f62c4e 0%, #ed1f42 100% );
+    background: linear-gradient( 180deg, #74b9ff 0%, #4da3ff 100% );
     box-shadow: inset 0 1px rgba(255, 255, 255, 0.16);
     overflow: hidden;
 }
 
     .cute-header .main-nav::after {
-        content: "✦";
         position: absolute;
         right: 10px;
         top: -13px;

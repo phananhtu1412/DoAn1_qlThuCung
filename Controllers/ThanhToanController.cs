@@ -49,7 +49,9 @@ namespace DoAn1_QLThuCung.Controllers
                 Email = taiKhoan?.Email ?? string.Empty,
                 SoDienThoai = taiKhoan?.SoDienThoai ?? string.Empty,
                 DiaChiChiTiet = taiKhoan?.DiaChi ?? string.Empty,
-                TamTinh = tamTinh
+                TamTinh = tamTinh,
+
+                PhuongThucThanhToan = PhuongThucThanhToan.KhiNhanHang
             };
 
             NapThongTinView(gioHang, tamTinh, "THANHTOAN CUTEPETS");
@@ -213,11 +215,6 @@ namespace DoAn1_QLThuCung.Controllers
             {
                 return NotFound();
             }
-
-            ViewBag.BankName = _configuration["StoreSettings:BankName"];
-            ViewBag.BankAccount = _configuration["StoreSettings:BankAccount"];
-            ViewBag.BankOwner = _configuration["StoreSettings:BankOwner"];
-            ViewBag.QrUrl = TaoDuongDanQr(donHang.TongTien, donHang.MaDonHang);
 
             return View(donHang);
         }
