@@ -20,6 +20,19 @@ namespace DoAn1_QLThuCung.ViewModels
         public decimal? GiaTu { get; set; }
 
         public decimal? GiaDen { get; set; }
+        public int TrangHienTai { get; set; } = 1;
+
+        public int TongTrang { get; set; }
+
+        public int TongSanPham { get; set; }
+
+        public int SoSanPhamMoiTrang { get; set; } = 12;
+
+        public bool CoTrangTruoc =>
+            TrangHienTai > 1;
+
+        public bool CoTrangSau =>
+            TrangHienTai < TongTrang;
     }
 
     public class GoiYTimKiemViewModel

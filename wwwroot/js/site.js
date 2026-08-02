@@ -260,4 +260,32 @@ document.addEventListener("DOMContentLoaded", function () {
     function escapeHtml(value) {
         return String(value).replace(/[&<>'"]/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#039;", '"': "&quot;" }[character]));
     }
+    /* =========================
+   HOME BANNER AUTO SLIDE
+   ========================= */
+    document.addEventListener("DOMContentLoaded", function () {
+        const slider = document.getElementById("homeBannerSlider");
+
+        if (!slider) return;
+
+        const slides = slider.querySelectorAll(".banner-slide");
+
+        if (slides.length <= 1) return;
+
+        let currentIndex = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle("active", i === index);
+            });
+        }
+
+        setInterval(() => {
+            currentIndex++;
+            if (currentIndex >= slides.length) {
+                currentIndex = 0;
+            }
+            showSlide(currentIndex);
+        }, 10000); // 10 giây
+    });
 });

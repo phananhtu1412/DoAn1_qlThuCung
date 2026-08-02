@@ -321,8 +321,8 @@
         </nav>
     </header>
 
-    <!-- Nội dung chính -->
-    <main class="page-shell">
+    
+    <main class="page-shell @(ViewData["PageClass"] as string)">
 
         @if (TempData["ThanhCong"] != null)
         {

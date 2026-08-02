@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Danh sách sản phẩm";
+    ViewData["PageClass"] = "catalog-page-shell";
     int vaiTro = Context.Session.GetInt32("VaiTro") ?? 0;
 }
 
@@ -122,13 +123,29 @@
                 @if (!string.IsNullOrWhiteSpace(Model.TuKhoa))
                 {
                     <p>
-                        Tìm thấy @Model.SanPhams.Count sản phẩm cho từ khóa
+                        Tìm thấy @Model.TongSanPham sản phẩm cho từ khóa
                         <strong>“@Model.TuKhoa”</strong>
+
+                        @if (Model.TongTrang > 0)
+                        {
+                            <span>
+                                · Trang @Model.TrangHienTai/@Model.TongTrang
+                            </span>
+                        }
                     </p>
                 }
                 else
                 {
-                    <p>Tìm thấy @Model.SanPhams.Count sản phẩm phù hợp</p>
+                    <p>
+                        Tìm thấy @Model.TongSanPham sản phẩm phù hợp
+
+                        @if (Model.TongTrang > 0)
+                        {
+                            <span>
+                                · Trang @Model.TrangHienTai/@Model.TongTrang
+                            </span>
+                        }
+                    </p>
                 }
             </div>
 
@@ -261,6 +278,129 @@
                     </article>
                 }
             </div>
+            @if (Model.TongTrang > 1)
+            {
+                int trangBatDau = Math.Max(1, Model.TrangHienTai - 2);
+                int trangKetThuc = Math.Min(Model.TongTrang, trangBatDau + 4);
+
+                if (trangKetThuc - trangBatDau < 4)
+                {
+                    trangBatDau = Math.Max(1, trangKetThuc - 4);
+                }
+
+                <nav class="product-pagination"
+                     aria-label="Phân trang sản phẩm">
+
+                    @if (Model.CoTrangTruoc)
+                    {
+                        <a class="pagination-arrow"
+                           asp-action="Index"
+                           asp-route-trang="@(Model.TrangHienTai - 1)"
+                           asp-route-tuKhoa="@Model.TuKhoa"
+                           asp-route-sapXep="@Model.SapXep"
+                           asp-route-danhMucId="@Model.DanhMucId"
+                           asp-route-giaTu="@Model.GiaTu"
+                           asp-route-giaDen="@Model.GiaDen"
+                           aria-label="Trang trước">
+                            ‹
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="pagination-arrow disabled">
+                            ‹
+                        </span>
+                    }
+
+                    @if (trangBatDau > 1)
+                    {
+                        <a class="pagination-number"
+                           asp-action="Index"
+                           asp-route-trang="1"
+                           asp-route-tuKhoa="@Model.TuKhoa"
+                           asp-route-sapXep="@Model.SapXep"
+                           asp-route-danhMucId="@Model.DanhMucId"
+                           asp-route-giaTu="@Model.GiaTu"
+                           asp-route-giaDen="@Model.GiaDen">
+                            1
+                        </a>
+
+                        @if (trangBatDau > 2)
+                        {
+                            <span class="pagination-dots">
+                                ...
+                            </span>
+                        }
+                    }
+
+                    @for (int soTrang = trangBatDau;
+                          soTrang <= trangKetThuc;
+                          soTrang++)
+                    {
+                        if (soTrang == Model.TrangHienTai)
+                        {
+                            <span class="pagination-number active">
+                                @soTrang
+                            </span>
+                        }
+                        else
+                        {
+                            <a class="pagination-number"
+                               asp-action="Index"
+                               asp-route-trang="@soTrang"
+                               asp-route-tuKhoa="@Model.TuKhoa"
+                               asp-route-sapXep="@Model.SapXep"
+                               asp-route-danhMucId="@Model.DanhMucId"
+                               asp-route-giaTu="@Model.GiaTu"
+                               asp-route-giaDen="@Model.GiaDen">
+                                @soTrang
+                            </a>
+                        }
+                    }
+
+                    @if (trangKetThuc < Model.TongTrang)
+                    {
+                        @if (trangKetThuc < Model.TongTrang - 1)
+                        {
+                            <span class="pagination-dots">
+                                ...
+                            </span>
+                        }
+
+                        <a class="pagination-number"
+                           asp-action="Index"
+                           asp-route-trang="@Model.TongTrang"
+                           asp-route-tuKhoa="@Model.TuKhoa"
+                           asp-route-sapXep="@Model.SapXep"
+                           asp-route-danhMucId="@Model.DanhMucId"
+                           asp-route-giaTu="@Model.GiaTu"
+                           asp-route-giaDen="@Model.GiaDen">
+                            @Model.TongTrang
+                        </a>
+                    }
+
+                    @if (Model.CoTrangSau)
+                    {
+                        <a class="pagination-arrow"
+                           asp-action="Index"
+                           asp-route-trang="@(Model.TrangHienTai + 1)"
+                           asp-route-tuKhoa="@Model.TuKhoa"
+                           asp-route-sapXep="@Model.SapXep"
+                           asp-route-danhMucId="@Model.DanhMucId"
+                           asp-route-giaTu="@Model.GiaTu"
+                           asp-route-giaDen="@Model.GiaDen"
+                           aria-label="Trang sau">
+                            ›
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="pagination-arrow disabled">
+                            ›
+                        </span>
+                    }
+                </nav>
+            }
         }
     </section>
 </div>

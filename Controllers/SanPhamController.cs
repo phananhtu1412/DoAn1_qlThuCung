@@ -16,18 +16,27 @@ namespace DoAn1_QLThuCung.Controllers
         }
 
         public async Task<IActionResult> Index(
-            string? tuKhoa,
-            string? sapXep,
-            int? danhMucId,
-            decimal? giaTu,
-            decimal? giaDen
-        )
+    string? tuKhoa,
+    string? sapXep,
+    int? danhMucId,
+    decimal? giaTu,
+    decimal? giaDen,
+    int trang = 1
+)
         {
+            const int soSanPhamMoiTrang = 12;
+
+            if (trang < 1)
+            {
+                trang = 1;
+            }
+
             var query = _context.SanPhams
                 .Include(x => x.DanhMuc)
                 .Where(x => x.DangKinhDoanh)
                 .AsQueryable();
 
+            // Tìm kiếm không dấu
             if (!string.IsNullOrWhiteSpace(tuKhoa))
             {
                 string[] cacTuKhoa = tuKhoa
@@ -54,24 +63,44 @@ namespace DoAn1_QLThuCung.Controllers
                 }
             }
 
+            // Lọc theo danh mục
             if (danhMucId.HasValue)
             {
                 query = query.Where(x =>
-                    x.DanhMucId == danhMucId.Value);
+                    x.DanhMucId == danhMucId.Value
+                );
             }
 
+            // Lọc giá từ
             if (giaTu.HasValue)
             {
                 query = query.Where(x =>
-                    x.Gia >= giaTu.Value);
+                    x.Gia >= giaTu.Value
+                );
             }
 
+            // Lọc giá đến
             if (giaDen.HasValue)
             {
                 query = query.Where(x =>
-                    x.Gia < giaDen.Value);
+                    x.Gia < giaDen.Value
+                );
             }
 
+            // Đếm tổng sản phẩm sau khi đã lọc
+            int tongSanPham = await query.CountAsync();
+
+            int tongTrang = (int)Math.Ceiling(
+                tongSanPham / (double)soSanPhamMoiTrang
+            );
+
+            // Nếu người dùng nhập số trang lớn hơn tổng trang
+            if (tongTrang > 0 && trang > tongTrang)
+            {
+                trang = tongTrang;
+            }
+
+            // Sắp xếp sản phẩm
             switch (sapXep)
             {
                 case "gia-tang":
@@ -88,35 +117,51 @@ namespace DoAn1_QLThuCung.Controllers
                             .Where(ct =>
                                 ct.DonHang != null &&
                                 ct.DonHang.TrangThaiDonHang ==
-                                    TrangThaiDon.DaHoanThanh)
-                            .Sum(ct => (int?)ct.SoLuong) ?? 0);
+                                    TrangThaiDon.DaHoanThanh
+                            )
+                            .Sum(ct => (int?)ct.SoLuong) ?? 0
+                    );
                     break;
 
                 default:
-                    query = query.OrderByDescending(x => x.NgayTao);
+                    query = query.OrderByDescending(x =>
+                        x.NgayTao
+                    );
                     break;
             }
 
-            var sanPhams = await query.ToListAsync();
+            // Chỉ lấy 12 sản phẩm của trang hiện tại
+            var sanPhams = await query
+                .Skip((trang - 1) * soSanPhamMoiTrang)
+                .Take(soSanPhamMoiTrang)
+                .ToListAsync();
 
             var ids = sanPhams
                 .Select(x => x.SanPhamId)
                 .ToList();
 
-            var daBan = await _context.ChiTietDonHangs
-                .Where(x =>
-                    ids.Contains(x.SanPhamId) &&
-                    x.DonHang!.TrangThaiDonHang ==
-                        TrangThaiDon.DaHoanThanh)
-                .GroupBy(x => x.SanPhamId)
-                .Select(g => new
-                {
-                    SanPhamId = g.Key,
-                    SoLuong = g.Sum(x => x.SoLuong)
-                })
-                .ToDictionaryAsync(
-                    x => x.SanPhamId,
-                    x => x.SoLuong);
+            var daBan = new Dictionary<int, int>();
+
+            if (ids.Count > 0)
+            {
+                daBan = await _context.ChiTietDonHangs
+                    .Where(x =>
+                        ids.Contains(x.SanPhamId) &&
+                        x.DonHang != null &&
+                        x.DonHang.TrangThaiDonHang ==
+                            TrangThaiDon.DaHoanThanh
+                    )
+                    .GroupBy(x => x.SanPhamId)
+                    .Select(g => new
+                    {
+                        SanPhamId = g.Key,
+                        SoLuong = g.Sum(x => x.SoLuong)
+                    })
+                    .ToDictionaryAsync(
+                        x => x.SanPhamId,
+                        x => x.SoLuong
+                    );
+            }
 
             var model = new SanPhamDanhSachViewModel
             {
@@ -124,14 +169,21 @@ namespace DoAn1_QLThuCung.Controllers
 
                 DanhMucs = await _context.DanhMucs
                     .Where(x => x.HienThi)
+                    .OrderBy(x => x.TenDanhMuc)
                     .ToListAsync(),
 
                 SoLuongDaBan = daBan,
+
                 TuKhoa = tuKhoa,
                 SapXep = sapXep,
                 DanhMucId = danhMucId,
                 GiaTu = giaTu,
-                GiaDen = giaDen
+                GiaDen = giaDen,
+
+                TrangHienTai = trang,
+                TongTrang = tongTrang,
+                TongSanPham = tongSanPham,
+                SoSanPhamMoiTrang = soSanPhamMoiTrang
             };
 
             return View(model);
